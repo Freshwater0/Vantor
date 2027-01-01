@@ -38,7 +38,7 @@ section{padding:clamp(44px,6vw,88px) var(--pad)}.inner{max-width:1180px;margin:0
 .price{font:500 32px/1.2 'Bodoni Moda',Didot,serif;color:var(--gold)}
 ul.ticks{list-style:none;margin:16px 0 22px;padding:0}ul.ticks li{border-top:1px solid var(--line);padding:9px 0}
 .offer .btn{margin-top:auto}.offer .more{margin-top:8px;line-height:44px;text-align:center}
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}.about img{width:100%;height:clamp(300px,42vw,560px);object-fit:cover;object-position:50% 18%}.about p{margin-top:16px;max-width:560px;font-size:17px}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}.about img{width:100%;height:auto}.about p{margin-top:16px;max-width:560px;font-size:17px}
 .band{background:var(--panel);text-align:center}.band p{margin:14px auto 22px;max-width:520px}.band .small{margin:20px auto 0;max-width:620px}
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;line-height:1;color:var(--gold)}details[open] summary::after{content:"\2212"}details p{padding:0 32px 20px 0;max-width:720px}
 .faq{max-width:820px;margin-top:22px}
@@ -73,7 +73,7 @@ form .btn{width:100%}.status{min-height:24px;margin-top:12px}
 .say{padding:0 12px 12px;text-align:center}.say h1{font-size:clamp(17px,5.3vw,30px);line-height:1.25}.say h1 span{display:block}.say p{display:none}
 .act{padding:12px 16px}.act .btn{flex:1}
 .card b{font-size:clamp(23px,6.9vw,44px)}.card .for{font-size:clamp(12px,3.3vw,16px)}.card .go{font-size:13px}
-.offers,.topics{grid-template-columns:minmax(0,1fr)}.topics{gap:20px}.about,.course{grid-template-columns:minmax(0,1fr)}.about img{height:min(92vw,420px)}
+.offers,.topics{grid-template-columns:minmax(0,1fr)}.topics{gap:20px}.about,.course{grid-template-columns:minmax(0,1fr)}
 .course .pic{min-height:0;height:min(32svh,300px)}.course .what{padding:18px 16px 32px}.course .btn{width:100%}.course .lead{font-size:17px}
 footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.has-sticky{padding-bottom:78px}
 }
@@ -81,6 +81,6 @@ footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.has-sticky{paddi
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .sample{display:inline-block;margin-top:12px;line-height:44px;font-weight:600}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2vw,16px);margin-top:clamp(28px,4vw,52px)}.shots img{width:100%;height:auto}
-.about img{object-position:50% 20%}
+
 .card .for{min-height:2.7em}
 @media(min-width:1000px){.card .for{min-height:0}}

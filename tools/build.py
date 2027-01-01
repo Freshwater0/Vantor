@@ -97,7 +97,7 @@ page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn'
 <div class="controls"><button type="button" class="btn" id="play">Play video</button><button type="button" class="btn" id="sound" hidden>Turn sound on</button></div></section>
 <section id="courses"><div class="inner"><h2>Choose where you start</h2><div class="offers">
 {offers}</div></div></section>
-<section style="padding-top:0"><div class="inner about"><img src="/img/anton.webp?v=2" alt="Anton smiling in a pale dress shirt" loading="lazy" width="860" height="910"><div><h2>I'm Anton</h2><p>VANTOR is where I share the routines, the steps and the people behind my health, my Muay Thai and my wealth.</p><p>I only teach what I've done myself, and I only recommend places I've been to.</p></div></div></section>
+<section style="padding-top:0"><div class="inner about"><img src="/img/anton.webp?v=3" alt="Anton standing beside a silver car in an underground car park" loading="lazy" width="1100" height="1292"><div><h2>I'm Anton</h2><p>VANTOR is where I share the routines, the steps and the people behind my health, my Muay Thai and my wealth.</p><p>I only teach what I've done myself, and I only recommend places I've been to.</p></div></div></section>
 <section style="padding-top:0"><div class="inner"><h2>Questions</h2><div class="faq">{faq}</div></div></section>
 <section class="band"><h2>Hear first when it opens</h2><p>Pick your course and leave your email. It's free, and you can leave the list any time.</p><a class="btn" href="/waitlist">Join the waitlist</a></section>
 </main>''', home=True)
