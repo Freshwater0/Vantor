@@ -48,6 +48,7 @@ def page(path, title, desc, body, cls='', og='/img/share.jpg', home=False, back=
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon.svg">
+<link rel="apple-touch-icon" href="/img/touch-icon.png">
 <link rel="preload" href="/fonts/bodoni-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
 {pre}<link rel="stylesheet" href="/style.css">
@@ -96,11 +97,12 @@ page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn'
 <div class="controls"><button type="button" class="btn" id="play">Play video</button><button type="button" class="btn" id="sound" hidden>Turn sound on</button></div></section>
 <section id="courses"><div class="inner"><h2>Choose where you start</h2><div class="offers">
 {offers}</div></div></section>
-<section style="padding-top:0"><div class="inner about"><img src="/img/wealth.webp" alt="Anton in a pale dress shirt" loading="lazy" width="1100" height="1473"><div><h2>I'm Anton</h2><p>VANTOR is where I share the routines, the steps and the people behind my health, my Muay Thai and my wealth.</p><p>I only teach what I've done myself, and I only recommend places I've been to.</p></div></div></section>
+<section style="padding-top:0"><div class="inner about"><img src="/img/anton.webp" alt="Anton in a black T-shirt at the gym, looking at the camera" loading="lazy" width="1000" height="1000"><div><h2>I'm Anton</h2><p>VANTOR is where I share the routines, the steps and the people behind my health, my Muay Thai and my wealth.</p><p>I only teach what I've done myself, and I only recommend places I've been to.</p></div></div></section>
 <section style="padding-top:0"><div class="inner"><h2>Questions</h2><div class="faq">{faq}</div></div></section>
 <section class="band"><h2>Hear first when it opens</h2><p>Pick your course and leave your email. It's free, and you can leave the list any time.</p><a class="btn" href="/waitlist">Join the waitlist</a></section>
 </main>''', home=True)
 
+PHOTOS = '<div class="shots">' + ''.join(f'<img src="/img/train-{n}.webp" width="640" height="800" loading="lazy" alt="{a}">' for n, a in (('boxing', 'Anton throwing punches in white boxing gloves'), ('ring', 'Anton drinking water beside a boxing ring'), ('stretch', 'Anton stretching before training'))) + '</div>'
 for k, c in C.items():
     others = ''.join(f'<a href="/{o}">{C[o]["name"]}</a>' for o in C if o != k)
     tag = '' if k == 'strength' else '<span class="tag">18+ only</span>'
@@ -111,7 +113,7 @@ for k, c in C.items():
 <p class="buy"><span class="price" data-price="{k}">{c['price']}</span><span class="dim">{c['often']}</span>{tag}</p>
 <a class="btn" data-buy="{k}" href="{c['href']}">{c['cta']}</a><p class="note small dim" data-note="{k}">{c['note']}</p></div></div>
 <section><div class="inner"><h2>{'What you get' if k == 'mastery' else "What's inside"}</h2><p class="intro">{c['more']}</p>{adult}
-<div class="topics">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in c['topics'])}</div></div></section>
+<div class="topics">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in c['topics'])}</div>{PHOTOS if k == 'strength' else ''}</div></section>
 <section class="band"><h2>{c['end']}</h2><p><span data-price="{k}">{c['price']}</span>. {c['often']}.</p><a class="btn" data-buy="{k}" href="{c['href']}">{c['cta']}</a><p class="small dim">{c['small']}</p></section>
 <nav class="others" aria-label="Other courses"><span>Also from me</span>{others}</nav>
 </main>
