@@ -14,7 +14,7 @@ export async function POST(request) {
   if (form.adult !== true) return reply(400, { field: 'adult', error: 'Mastery is for adults only. Tick the box to confirm you are 18 or over.' });
   const at = new Date().toISOString();
   try {
-    await update(`applications/${idFor(to)}.json`, (old) => ({ ...a, email: to, help: form.help, contact: text(form.contact, 120), adult_confirmed: at, source: old?.source ?? sourceOf(form), status: 'new', first_applied: old?.first_applied ?? at, updated: at }));
+    await update(`applications/${idFor(to)}.json`, (old) => ({ ...a, email: to, help: form.help, contact: text(form.contact, 120), adult_confirmed: at, source: old?.source ?? sourceOf(form), ...(['approved', 'member'].includes(old?.status) ? { status: old.status, link: old.link, link_expires: old.link_expires } : { status: 'new' }), first_applied: old?.first_applied ?? at, updated: at }));
   } catch (e) { console.error('application save failed', e?.name); return reply(503, { error: "That didn't save. Your answers are still here, so please try again in a minute." }); }
   await Promise.all([
     send(to, 'I have your Mastery application', `Hi ${a.name},\n\nThanks for applying. I read every application myself. This means I have it, not that you have been accepted, and there is nothing to pay.\n\nIf it looks like a fit, I'll get in touch to set up a call.\n\nAnton`),

@@ -79,3 +79,4 @@ footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.has-sticky{paddi
 }
 @media(min-width:801px){.sticky{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.sample{display:inline-block;margin-top:12px;line-height:44px;font-weight:600}

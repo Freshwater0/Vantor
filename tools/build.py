@@ -72,9 +72,9 @@ cards = ''.join(f'''<a class="card" href="/{k}" data-course="{k}">{pic(k, c['alt
 <video data-wide="/video/{k}.mp4" data-tall="/video/{k}-tall.mp4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
 <span class="in"><b>{c['name']}</b><span class="for">{c['label']}</span><span class="go">View</span></span></a>
 ''' for k, c in C.items())
-offers = ''.join(f'''<div class="offer"><h3>{c['name']}</h3><p class="dim">{c['label']}</p><p class="price">{c['price']}</p><p class="small dim">{c['often']}</p>
+offers = ''.join(f'''<div class="offer"><h3>{c['name']}</h3><p class="dim">{c['label']}</p><p class="price" data-price="{k}">{c['price']}</p><p class="small dim">{c['often']}</p>
 <ul class="ticks">{''.join(f'<li>{x}</li>' for x in c['has'])}</ul>
-<a class="btn" href="{c['href']}" data-course="{k}" aria-label="{c['cta']}{'' if k == 'mastery' else ' for ' + c['name']}">{c['cta']}</a><a class="more" href="/{k}" >See what's in {c['name']}</a></div>
+<a class="btn" data-buy="{k}" href="{c['href']}" data-course="{k}" aria-label="{c['cta']}{'' if k == 'mastery' else ' for ' + c['name']}">{c['cta']}</a><a class="more" href="/{k}" >See what's in {c['name']}</a></div>
 ''' for k, c in C.items())
 QA = [('When do the courses open?', "I haven't set a date yet. Join the waitlist and I'll email you when the course you picked opens. Joining is free, and it doesn't commit you to buying anything."),
  ('Do I need any experience?', "No. Strength covers how to begin if you've never thrown a kick, and Wealth is written for someone at the start."),
@@ -108,14 +108,14 @@ for k, c in C.items():
     page(f'{k}.html', f"{c['title']} | VANTOR", c['desc'], f'''<main id="main">
 <div class="course"><div class="pic"><img src="/img/{k}.webp" alt="{c['alt']}" style="--at:{c['pic']}" fetchpriority="high"></div>
 <div class="what"><p class="dim">{c['label']}</p><h1>{c['name']}</h1><p class="lead">{c['lead']}</p>
-<p class="buy"><span class="price">{c['price']}</span><span class="dim">{c['often']}</span>{tag}</p>
-<a class="btn" href="{c['href']}">{c['cta']}</a><p class="note small dim">{c['note']}</p></div></div>
+<p class="buy"><span class="price" data-price="{k}">{c['price']}</span><span class="dim">{c['often']}</span>{tag}</p>
+<a class="btn" data-buy="{k}" href="{c['href']}">{c['cta']}</a><p class="note small dim" data-note="{k}">{c['note']}</p></div></div>
 <section><div class="inner"><h2>{'What you get' if k == 'mastery' else "What's inside"}</h2><p class="intro">{c['more']}</p>{adult}
 <div class="topics">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in c['topics'])}</div></div></section>
-<section class="band"><h2>{c['end']}</h2><p>{c['price']}. {c['often']}.</p><a class="btn" href="{c['href']}">{c['cta']}</a><p class="small dim">{c['small']}</p></section>
+<section class="band"><h2>{c['end']}</h2><p><span data-price="{k}">{c['price']}</span>. {c['often']}.</p><a class="btn" data-buy="{k}" href="{c['href']}">{c['cta']}</a><p class="small dim">{c['small']}</p></section>
 <nav class="others" aria-label="Other courses"><span>Also from me</span>{others}</nav>
 </main>
-<div class="sticky"><p><b>{c['price']}</b><span>{c['often'].split(',')[0]}</span></p><a class="btn" href="{c['href']}">{c['cta']}</a></div>''', cls='has-sticky', back=('/#courses', 'Courses'))
+<div class="sticky"><p><b data-price="{k}">{c['price']}</b><span>{c['often'].split(',')[0]}</span></p><a class="btn" data-buy="{k}" href="{c['href']}">{c['cta']}</a></div>''', cls='has-sticky', back=('/#courses', 'Courses'))
 
 TRAP = '<div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
 NOJS = '<noscript><p class="wrong">This form needs JavaScript. Please turn it on, or message me on Instagram.</p></noscript>'
@@ -128,8 +128,8 @@ adultrow = lambda extra='', text='I am 18 or over': f'<div class="field" id="adu
 page('waitlist.html', 'Join the waitlist | VANTOR', "Leave your email and I'll tell you when your course opens.", f'''<main id="main" class="page"><h1>Join the waitlist</h1><p>Leave your email and I'll tell you when your course opens. It's free and there's nothing to pay now.</p>
 <form data-send="/api/waitlist" data-count="waitlist_joined" novalidate>{NOJS}{TRAP}
 <fieldset class="field"><legend>Which course?</legend>
-<label class="pick"><input type="radio" name="course" value="strength"><span>Strength <span class="hint">Fitness &amp; Muay Thai, $200 AUD</span></span></label>
-<label class="pick"><input type="radio" name="course" value="wealth"><span>Wealth <span class="hint">Business education for adults, $250 AUD</span></span></label>
+<label class="pick"><input type="radio" name="course" value="strength"><span>Strength <span class="hint">Fitness &amp; Muay Thai, <span data-price="strength">$200 AUD</span></span></span></label>
+<label class="pick"><input type="radio" name="course" value="wealth"><span>Wealth <span class="hint">Business education for adults, <span data-price="wealth">$250 AUD</span></span></span></label>
 <label class="pick"><input type="radio" name="course" value="both"><span>Both</span></label></fieldset>
 {inp('email', 'Email', 'email', auto='email', mx=254)}
 {inp('name', 'First name (optional)', auto='given-name', need=False, mx=80)}
@@ -139,7 +139,7 @@ page('waitlist.html', 'Join the waitlist | VANTOR', "Leave your email and I'll t
 <p class="small dim">I only use your details for this. <a href="/privacy">How I look after them</a>. Want 1:1 mentorship? <a href="/apply">Apply for Mastery</a>.</p></form>
 <div class="done" tabindex="-1" hidden><h2>You're on the list</h2><p>I'll email you when your course opens. There's nothing else to do.</p><p><a href="/">Back to the home page</a></p></div></main>''')
 
-page('apply.html', 'Apply for Mastery | VANTOR', 'Apply for private mentorship with Anton Boonaragorn.', f'''<main id="main" class="page"><h1>Apply for Mastery</h1><p>Tell me about you. I read every application myself. Applying is free, and it isn't a booking.</p><p class="dim">$1,000 AUD a month if I accept you and you decide to go ahead.</p>
+page('apply.html', 'Apply for Mastery | VANTOR', 'Apply for private mentorship with Anton Boonaragorn.', f'''<main id="main" class="page"><h1>Apply for Mastery</h1><p>Tell me about you. I read every application myself. Applying is free, and it isn't a booking.</p><p class="dim"><span data-price="mastery">$1,000 AUD</span> a month if I accept you and you decide to go ahead.</p>
 <form data-send="/api/apply" data-count="application_sent" novalidate>{NOJS}{TRAP}
 {inp('name', 'Your name', auto='name', mx=80)}{inp('email', 'Email', 'email', auto='email', mx=254)}
 {inp('contact', 'Another way to reach you (optional)', hint='Your phone number or Instagram', need=False)}

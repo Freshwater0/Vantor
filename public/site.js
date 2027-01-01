@@ -12,6 +12,19 @@ for (const a of document.querySelectorAll('[data-course]')) a.addEventListener('
 if (document.getElementById('video')) home(document, []);
 for (const f of document.querySelectorAll('form[data-send]')) form(f);
 
+// Prices and what's on sale come from Anton's settings. If that can't load, the page keeps the waitlist version
+if (document.querySelector('[data-price],[data-buy]')) fetch('/offers').then((r) => (r.ok ? r.json() : null)).then((o) => {
+  if (!o?.prices) return;
+  for (const e of document.querySelectorAll('[data-price]')) e.textContent = o.prices[e.dataset.price];
+  for (const k of ['strength', 'wealth']) if (o.on[k]) {
+    for (const e of document.querySelectorAll(`[data-buy=${k}]`)) { e.href = `/buy/${k}`; e.textContent = `Get ${k[0].toUpperCase()}${k.slice(1)}`; e.removeAttribute('aria-label'); }
+    for (const e of document.querySelectorAll(`[data-note=${k}]`)) e.textContent = 'Pay once. Your account opens as soon as you have paid.';
+  }
+  for (const s of o.samples) { const note = document.querySelector(`[data-note=${s.product}]`); if (note) { const a = document.createElement('a'); a.href = `/sample/${s.id}`; a.textContent = `Watch a free lesson: ${s.title}`; note.before(a); a.className = 'sample'; } }
+  const nav = document.querySelector('footer nav'); const add = (h, t) => { const a = document.createElement('a'); a.href = h; a.textContent = t; nav.append(a); };
+  if (o.policies) { add('/terms', 'Terms'); add('/refunds', 'Refunds'); } if (o.accounts) add('/login', 'Log in');
+}).catch(() => {});
+
 // Course pages on phones: keep the button in reach once the first one has scrolled away
 const bar = document.querySelector('.sticky');
 if (bar && window.IntersectionObserver) {

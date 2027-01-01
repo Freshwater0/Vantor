@@ -1,0 +1,50 @@
+@font-face{font-family:'Bodoni Moda';font-weight:500;font-display:swap;src:url(/fonts/bodoni-500.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(/fonts/montserrat-400.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(/fonts/montserrat-600.woff2) format('woff2')}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#141210;color:#F1E9DC;font:16px/1.6 Montserrat,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:14px clamp(16px,4vw,40px);border-bottom:1px solid #3b342c}
+.logo img{display:block;height:clamp(25px,3.4vw,38px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}nav a,.link{line-height:44px}nav form{margin:0}
+main{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) 16px 80px}
+h1,h2,h3{font-family:'Bodoni Moda',Didot,serif;font-weight:500;color:#E7D6BE;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px);margin:0 0 18px}h2{font-size:30px;margin:44px 0 14px}h3{font-size:23px;margin:28px 0 12px}
+a{color:#F1E9DC;text-underline-offset:4px}a:hover{color:#E7D6BE}
+:focus-visible{outline:3px solid #E7D6BE;outline-offset:3px}
+.card{background:#211c17;padding:clamp(18px,3vw,28px);margin:18px 0;overflow-wrap:anywhere}.card h2,.card h3{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}.grid .card{margin:0}
+label{display:block;font-weight:600;margin:16px 0 6px}label:first-of-type{margin-top:0}
+input,textarea,select{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-weight:400;color:#F1E9DC;background:#141210;border:1px solid #8a7760;border-radius:2px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;margin:0;accent-color:#E7D6BE}
+button,.button{display:inline-block;margin-top:14px;padding:12px 26px;min-height:48px;font:600 15px/24px Montserrat,system-ui,sans-serif;background:#E7D6BE;color:#141210;border:1px solid #E7D6BE;border-radius:2px;text-decoration:none;cursor:pointer}
+@media(hover:hover){button:hover,.button:hover{background:#F9F2E4;color:#141210}}.quiet{background:transparent;color:#E7D6BE}
+.link{margin:0;padding:0;min-height:0;background:none;border:0;color:#F1E9DC;font:inherit;line-height:44px;text-decoration:underline;text-underline-offset:4px}.link:hover{background:none;color:#E7D6BE}
+.small{font-size:14px;color:#bdb1a0;font-family:Montserrat,system-ui,sans-serif}.error{padding:14px 16px;background:#4a1f1a;color:#fff}
+.lessons{padding:0;list-style-position:inside}.lessons li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #3b342c;padding:10px 0}.lessons a{line-height:32px}
+.player{position:relative;aspect-ratio:16/9;background:#000;margin:20px 0}.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.notes{white-space:pre-line}.row{display:flex;flex-wrap:wrap;gap:0 14px}.row form{margin:0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 14px 10px 0;border-top:1px solid #3b342c}
+main>h1,main>p,main>form,main>.card{max-width:760px}
+.split{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 74px)}
+.side{position:relative;background:#211c17}.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pane{padding:clamp(28px,5vw,72px) clamp(16px,6vw,96px);align-self:center;max-width:680px}.pane .card{background:none;padding:0}
+.ticks{list-style:none;padding:0;margin:22px 0}.ticks li{border-top:1px solid #3b342c;padding:11px 0}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;border-top:1px solid #8a7760;padding:18px 0 4px}.total strong,.price{font:500 28px/1.2 'Bodoni Moda',Didot,serif;color:#E7D6BE}
+.full{width:100%;text-align:center}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.course{display:flex;flex-direction:column;background:#211c17}.course img{display:block;width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 14%}.course>div{display:flex;flex-direction:column;flex:1;padding:22px}.course h2{margin:0 0 6px;font-size:34px}.course p{margin:0 0 12px}.course .button{margin-top:auto}.locked img{filter:grayscale(1) brightness(.5)}
+progress{appearance:none;display:block;width:100%;height:6px;border:0;background:#4a4138;margin:0 0 20px}progress::-webkit-progress-bar{background:#4a4138}progress::-webkit-progress-value{background:#E7D6BE}progress::-moz-progress-bar{background:#E7D6BE}
+.banner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));background:#211c17;margin-bottom:28px}.banner img{display:block;width:100%;height:100%;max-height:440px;min-height:260px;object-fit:cover;object-position:50% 14%}.banner>div{padding:clamp(22px,4vw,52px);align-self:center}.banner h1{margin-bottom:8px}
+.lessons{counter-reset:n;list-style:none}.lessons li{counter-increment:n;align-items:center;padding:14px 0}.lessons a{flex:1;text-decoration:none;font-weight:500}.lessons a::before{content:counter(n);display:inline-block;width:34px;color:#bdb1a0;font-weight:400}.lessons a:hover{text-decoration:underline}.now a{color:#E7D6BE;font-weight:600}
+.watch{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:28px}.watch h1{font-size:clamp(30px,4vw,44px)}.watch h2{margin:0 0 10px;font-size:26px}
+@media(max-width:760px){.split,.watch{grid-template-columns:minmax(0,1fr)}.split{min-height:0}.side{height:210px}.pane{max-width:none}}
+.back{display:inline-block;margin:0 0 18px;line-height:44px;text-decoration:none;font-weight:500}.back:hover{text-decoration:underline}
+.lessons .link{flex:1;text-align:left;text-decoration:none;font-weight:500;line-height:32px}.lessons .link::before{content:counter(n);display:inline-block;width:34px;color:#bdb1a0;font-weight:400}.lessons .link:hover{text-decoration:underline}.now .link{color:#E7D6BE;font-weight:600}
+.course>div>button,.course>div>form{margin-top:auto}
+p .link{display:inline;line-height:inherit;min-height:0}
+[hidden]{display:none!important}
+
+.dob{border:0;padding:0;margin:20px 0 6px;display:flex;gap:12px;flex-wrap:wrap}.dob legend{font-weight:600;padding:0;margin-bottom:6px}.dob label{margin:0;width:84px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 22px;margin:-10px 0 26px;border-bottom:1px solid #3b342c}.tabs a{flex:none;white-space:nowrap;line-height:48px;text-decoration:none}.tabs [aria-current]{color:#E7D6BE;box-shadow:inset 0 -2px #E7D6BE}
+.player video{position:absolute;inset:0;width:100%;height:100%}.upload{border-top:1px solid #3b342c;padding:14px 0}.upload p{margin:6px 0 0}
+body>footer{display:flex;flex-wrap:wrap;gap:0 24px;padding:16px clamp(16px,4vw,40px);border-top:1px solid #3b342c;font-size:14px}body>footer a{line-height:44px}td form{margin:0}td button{margin:0;min-height:44px;padding:8px 14px}button[disabled]{opacity:.55}
+main>.scroll,main>.grid,main>.tabs{max-width:none}

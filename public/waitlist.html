@@ -26,8 +26,8 @@
 <main id="main" class="page"><h1>Join the waitlist</h1><p>Leave your email and I'll tell you when your course opens. It's free and there's nothing to pay now.</p>
 <form data-send="/api/waitlist" data-count="waitlist_joined" novalidate><noscript><p class="wrong">This form needs JavaScript. Please turn it on, or message me on Instagram.</p></noscript><div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <fieldset class="field"><legend>Which course?</legend>
-<label class="pick"><input type="radio" name="course" value="strength"><span>Strength <span class="hint">Fitness &amp; Muay Thai, $200 AUD</span></span></label>
-<label class="pick"><input type="radio" name="course" value="wealth"><span>Wealth <span class="hint">Business education for adults, $250 AUD</span></span></label>
+<label class="pick"><input type="radio" name="course" value="strength"><span>Strength <span class="hint">Fitness &amp; Muay Thai, <span data-price="strength">$200 AUD</span></span></span></label>
+<label class="pick"><input type="radio" name="course" value="wealth"><span>Wealth <span class="hint">Business education for adults, <span data-price="wealth">$250 AUD</span></span></span></label>
 <label class="pick"><input type="radio" name="course" value="both"><span>Both</span></label></fieldset>
 <div class="field"><label class="t" for="email">Email</label><input id="email" name="email" type="email" maxlength="254" autocomplete=email required></div>
 <div class="field"><label class="t" for="name">First name (optional)</label><input id="name" name="name" type="text" maxlength="80" autocomplete=given-name></div>
