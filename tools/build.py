@@ -74,7 +74,7 @@ cards = ''.join(f'''<a class="card" href="/{k}" data-course="{k}">{pic(k, c['alt
 ''' for k, c in C.items())
 offers = ''.join(f'''<div class="offer"><h3>{c['name']}</h3><p class="dim">{c['label']}</p><p class="price">{c['price']}</p><p class="small dim">{c['often']}</p>
 <ul class="ticks">{''.join(f'<li>{x}</li>' for x in c['has'])}</ul>
-<a class="btn" href="{c['href']}" data-course="{k}" aria-label="{c['cta']}{'' if k == 'mastery' else ' for ' + c['name']}">{c['cta']}</a><a class="more" href="/{k}" aria-label="See what's in {c['name']}">See what's inside</a></div>
+<a class="btn" href="{c['href']}" data-course="{k}" aria-label="{c['cta']}{'' if k == 'mastery' else ' for ' + c['name']}">{c['cta']}</a><a class="more" href="/{k}" >See what's in {c['name']}</a></div>
 ''' for k, c in C.items())
 QA = [('When do the courses open?', "I haven't set a date yet. Join the waitlist and I'll email you when the course you picked opens. Joining is free, and it doesn't commit you to buying anything."),
  ('Do I need any experience?', "No. Strength covers how to begin if you've never thrown a kick, and Wealth is written for someone at the start."),
