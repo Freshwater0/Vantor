@@ -81,6 +81,6 @@ footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.has-sticky{paddi
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .sample{display:inline-block;margin-top:12px;line-height:44px;font-weight:600}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2vw,16px);margin-top:clamp(28px,4vw,52px)}.shots img{width:100%;height:auto}
-.about img{object-position:50% 30%}
+.about img{object-position:50% 20%}
 .card .for{min-height:2.7em}
 @media(min-width:1000px){.card .for{min-height:0}}

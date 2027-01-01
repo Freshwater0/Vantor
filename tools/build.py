@@ -5,21 +5,21 @@ SITE = 'https://vantor-anton.vercel.app'  # Change this when the real domain is 
 IG = 'https://www.instagram.com/anton_boona'
 
 C = {
- 'strength': dict(name='Strength', label='Fitness &amp; Muay Thai', price='$200 AUD', often='One-off payment', alt='Anton standing beside a pool in training shorts', at='18% 50%', pic='50% 24%',
+ 'strength': dict(name='Strength', label='Fitness &amp; Muay Thai', price='$200 AUD', often='One-off payment', alt='Anton beside a boxing ring in fight shorts and gloves', at='50% 30%', pic='50% 16%',
    title='Strength: gym and Muay Thai course', desc="My gym routines, how I train Muay Thai, and the fight gyms and coaches I rate.",
    lead="The routines that built my body, how I train Muay Thai, and the gyms and coaches I'd send a close friend to.",
    has=['My full gym routines', 'How I train Muay Thai, and how to start', 'The coaches and fight gyms I rate'],
    more="This is everything I know about getting strong, staying healthy and learning to fight. I've been to every place I recommend. If I don't rate it, it isn't in here.",
    topics=[('My full gym routines','Every session I do, with the exercises, sets and reps, and how I build them up over time.'),('How I got in shape','What I did from the start, what worked, and the daily health habits that keep me here.'),('My Muay Thai training',"How I learnt, how I train now, and how to begin if you've never thrown a kick."),('The best coaches and fight gyms',"The ones I've trained with in person, what each is best at, and who I'd send there."),('Hidden places worth the trip',"Small, niche spots around the world that I've been to myself and approve of."),('My tips and tricks','The small details in technique, training and recovery that made the biggest difference for me.')],
    end='Train the way I train', small='This is general fitness information. If you have an injury or health condition, check with your doctor before you start.', cta='Join the waitlist', href='/waitlist?course=strength', note="Not on sale yet. Join the waitlist and I'll email you when it opens."),
- 'wealth': dict(name='Wealth', label='Business education (18+)', price='$250 AUD', often='One-off payment', alt='Anton in a pale dress shirt beside a desk', at='62% 20%', pic='50% 12%',
+ 'wealth': dict(name='Wealth', label='Business education (18+)', price='$250 AUD', often='One-off payment', alt='Anton in a pale dress shirt beside a desk', at='66% 20%', pic='50% 14%',
    title='Wealth: business course for adults', desc='What I did to build my income, step by step, and what I still do today. For adults 18 and over.',
    lead="What I did to build my income, what I still do today, and the order I'd do it in if I had to start again.",
    has=['Each stage I went through, in order', 'How I save, spend and decide', 'A plan you fit to your own skills and time'],
    more="I made my money young, and I'm still building on it. I wrote this for someone starting where I started, who wants to earn more and have a real say in how they live.",
    topics=[('Where I started',"What I had, what I didn't have, and the first move I made."),('What I did, step by step','Each stage in order, with the reasons behind it, so you can follow the path and not just the result.'),('What I still do today','How I earn now, how I spend my week, and what I keep putting time and money into.'),('My money habits',"How I save, spend and decide what's worth it."),("What I'd do differently",'The mistakes I made, so you can avoid them.'),('Your own plan','How to take my steps and fit them to your skills and your time.')],
    end='Start with the first step', small="This is general information about my own experience, not financial advice. Your results will depend on you and your situation, and I can't guarantee any income.", cta='Join the waitlist', href='/waitlist?course=wealth', note="Not on sale yet. Join the waitlist and I'll email you when it opens."),
- 'mastery': dict(name='Mastery', label='Private mentorship', price='$1,000 AUD', often='Every month, by application', alt='Anton in fight shorts and boxing gloves', at='50% 45%', pic='50% 10%',
+ 'mastery': dict(name='Mastery', label='Private mentorship', price='$1,000 AUD', often='Every month, by application', alt='Anton standing beside a silver car in an underground car park', at='35% 40%', pic='50% 12%',
    title='Mastery: 1:1 mentorship with Anton', desc='Private coaching with me in your training and your business. By application only, for adults 18 and over.',
    lead='I coach you one on one, in your training and in building your business. You apply first, and I read every application myself.',
    has=['Private 1:1 coaching with me', 'A way to contact me directly', 'Everything in Strength and Wealth'],
@@ -28,7 +28,7 @@ C = {
    end='Work with me directly', small="Coaching is general education based on my own experience. I don't give financial product advice, and I can't guarantee any income or result.", cta='Apply for Mastery', href='/apply', note="Applying is free and isn't a booking. You only pay if I accept you and you decide to go ahead."),
 }
 
-def page(path, title, desc, body, cls='', og='/img/share.jpg', home=False, back=('/', 'Home'), pre=''):
+def page(path, title, desc, body, cls='', og='/img/share.jpg?v=2', home=False, back=('/', 'Home'), pre=''):
     top = f'<a class="back" href="{back[0]}">&larr; {back[1]}</a>' if back else ''
     t = f'''<!doctype html>
 <html lang="en-AU">
@@ -67,7 +67,7 @@ def page(path, title, desc, body, cls='', og='/img/share.jpg', home=False, back=
     (OUT / path).write_text(t)
 
 def pic(n, alt, at, eager=True):
-    return f'<picture><source media="(max-width:800px)" srcset="/img/{n}-tall.webp"><img src="/img/{n}.webp" alt="{alt}" style="--at:{at}"{" fetchpriority=high" if eager else " loading=lazy"}></picture>'
+    return f'<picture><source media="(max-width:800px)" srcset="/img/{n}-tall.webp?v=2"><img src="/img/{n}.webp?v=2" alt="{alt}" style="--at:{at}"{" fetchpriority=high" if eager else " loading=lazy"}></picture>'
 
 cards = ''.join(f'''<a class="card" href="/{k}" data-course="{k}">{pic(k, c['alt'], c['at'])}
 <video data-wide="/video/{k}.mp4" data-tall="/video/{k}-tall.mp4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
@@ -97,7 +97,7 @@ page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn'
 <div class="controls"><button type="button" class="btn" id="play">Play video</button><button type="button" class="btn" id="sound" hidden>Turn sound on</button></div></section>
 <section id="courses"><div class="inner"><h2>Choose where you start</h2><div class="offers">
 {offers}</div></div></section>
-<section style="padding-top:0"><div class="inner about"><img src="/img/anton.webp" alt="Anton in a black T-shirt at the gym, looking at the camera" loading="lazy" width="1000" height="1000"><div><h2>I'm Anton</h2><p>VANTOR is where I share the routines, the steps and the people behind my health, my Muay Thai and my wealth.</p><p>I only teach what I've done myself, and I only recommend places I've been to.</p></div></div></section>
+<section style="padding-top:0"><div class="inner about"><img src="/img/anton.webp?v=2" alt="Anton smiling in a pale dress shirt" loading="lazy" width="860" height="910"><div><h2>I'm Anton</h2><p>VANTOR is where I share the routines, the steps and the people behind my health, my Muay Thai and my wealth.</p><p>I only teach what I've done myself, and I only recommend places I've been to.</p></div></div></section>
 <section style="padding-top:0"><div class="inner"><h2>Questions</h2><div class="faq">{faq}</div></div></section>
 <section class="band"><h2>Hear first when it opens</h2><p>Pick your course and leave your email. It's free, and you can leave the list any time.</p><a class="btn" href="/waitlist">Join the waitlist</a></section>
 </main>''', home=True)
@@ -108,7 +108,7 @@ for k, c in C.items():
     tag = '' if k == 'strength' else '<span class="tag">18+ only</span>'
     adult = {'strength': '', 'wealth': '<p class="intro">Wealth is only for adults aged 18 and over. You need to confirm your age to join.</p>', 'mastery': '<p class="intro">Mastery includes Wealth, so it is only for adults aged 18 and over. The full terms, including how the monthly payment renews and how you cancel, will be shown to you before you pay.</p>'}[k]
     page(f'{k}.html', f"{c['title']} | VANTOR", c['desc'], f'''<main id="main">
-<div class="course"><div class="pic"><img src="/img/{k}.webp" alt="{c['alt']}" style="--at:{c['pic']}" fetchpriority="high"></div>
+<div class="course"><div class="pic"><img src="/img/{k}.webp?v=2" alt="{c['alt']}" style="--at:{c['pic']}" fetchpriority="high"></div>
 <div class="what"><p class="dim">{c['label']}</p><h1>{c['name']}</h1><p class="lead">{c['lead']}</p>
 <p class="buy"><span class="price" data-price="{k}">{c['price']}</span><span class="dim">{c['often']}</span>{tag}</p>
 <a class="btn" data-buy="{k}" href="{c['href']}">{c['cta']}</a><p class="note small dim" data-note="{k}">{c['note']}</p></div></div>
