@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Apply for Mastery | VANTOR</title>
+<meta name="description" content="Apply for private mentorship with Anton Boonaragorn.">
+<meta name="theme-color" content="#141210">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VANTOR">
+<meta property="og:title" content="Apply for Mastery | VANTOR">
+<meta property="og:description" content="Apply for private mentorship with Anton Boonaragorn.">
+<meta property="og:image" content="https://vantor-anton.vercel.app/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.svg">
+<link rel="preload" href="/fonts/bodoni-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="back" href="/mastery">&larr; Mastery</a><a class="home" href="/"><img src="/img/wordmark.svg" width="220" height="40" alt="VANTOR home"></a></header>
+<main id="main" class="page"><h1>Apply for Mastery</h1><p>Tell me about you. I read every application myself. Applying is free, and it isn't a booking.</p><p class="dim">$1,000 AUD a month if I accept you and you decide to go ahead.</p>
+<form data-send="/api/apply" data-count="application_sent" novalidate><noscript><p class="wrong">This form needs JavaScript. Please turn it on, or message me on Instagram.</p></noscript><div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="field"><label class="t" for="name">Your name</label><input id="name" name="name" type="text" maxlength="80" autocomplete=name required></div><div class="field"><label class="t" for="email">Email</label><input id="email" name="email" type="email" maxlength="254" autocomplete=email required></div>
+<div class="field"><label class="t" for="contact">Another way to reach you (optional) <span class="hint" id="contact-hint">Your phone number or Instagram</span></label><input id="contact" name="contact" type="text" maxlength="120"></div>
+<fieldset class="field"><legend>What do you want help with?</legend><label class="pick"><input type="radio" name="help" value="training"><span>My training</span></label><label class="pick"><input type="radio" name="help" value="business"><span>My business</span></label><label class="pick"><input type="radio" name="help" value="both"><span>Both</span></label></fieldset>
+<div class="field"><label class="t" for="goals">What do you want to achieve?</label><textarea id="goals" name="goals" maxlength="1500" required></textarea></div>
+<div class="field"><label class="t" for="experience">Where are you now? <span class="hint" id="experience-hint">Your training or work experience. Please don't include medical details, income or bank details.</span></label><textarea id="experience" name="experience" maxlength="1500" required></textarea></div>
+<div class="field"><label class="t" for="availability">When are you usually free for a call? <span class="hint" id="availability-hint">Days, times and your time zone</span></label><textarea id="availability" name="availability" maxlength="400" required></textarea></div>
+<div class="field" id="adult-row"><label class="pick"><input type="checkbox" name="adult"><span>I am 18 or over</span></label></div>
+<button class="btn" type="submit">Send my application</button><p class="status wrong" role="alert"></p><p class="small dim"><a href="/privacy">How I look after your details</a></p></form>
+<div class="done" tabindex="-1" hidden><h2>I have your application</h2><p>This means I've received it, not that you've been accepted. I'll read it myself, and if it looks like a fit I'll get in touch to set up a call.</p><p>There's nothing to pay now.</p><p><a href="/">Back to the home page</a></p></div></main>
+<footer><img src="/img/monogram.svg" width="52" height="52" alt=""><nav aria-label="Footer"><a href="https://www.instagram.com/anton_boona">Instagram: @anton_boona</a><a href="/privacy">Privacy</a><a href="/unsubscribe">Unsubscribe</a></nav></footer>
+<script src="/site.js" defer></script>
+<script src="/_vercel/insights/script.js" defer></script>
+</body>
+</html>
