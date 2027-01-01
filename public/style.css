@@ -74,7 +74,8 @@ form .btn{width:100%}.status{min-height:24px;margin-top:12px}
 .act{padding:12px 16px}.act .btn{flex:1}
 .card b{font-size:clamp(23px,6.9vw,44px)}.card .for{font-size:clamp(12px,3.3vw,16px)}.card .go{font-size:13px}
 .offers,.topics{grid-template-columns:minmax(0,1fr)}.topics{gap:20px}.about,.course{grid-template-columns:minmax(0,1fr)}
-.course .pic{min-height:0;height:min(32svh,300px)}.course .what{padding:18px 16px 32px}.course .btn{width:100%}.course .lead{font-size:17px}
+.course .pic{min-height:0;height:min(32svh,300px)}.course .what{padding:18px 16px 6px}.course+section{padding-top:28px}
+#video{height:58vh;height:58svh;min-height:330px;max-height:480px}#cover h2{padding-bottom:84px}.course .btn{width:100%}.course .lead{font-size:17px}
 footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.has-sticky{padding-bottom:78px}
 }
 @media(min-width:801px){.sticky{display:none}}

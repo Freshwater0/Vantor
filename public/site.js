@@ -4,7 +4,7 @@ const count = (name, data) => window.va('event', { name, data });
 
 // Remember which post or ad someone came from, until they close the tab
 const tags = {};
-for (const [k, v] of new URLSearchParams(location.search)) if (/^utm_(source|medium|campaign)$/.test(k)) tags[k] = v.slice(0, 80);
+for (const [k, v] of new URLSearchParams(location.search)) if (/^utm_(source|medium|campaign|content|term)$/.test(k)) tags[k] = v.slice(0, 80);
 try { if (Object.keys(tags).length) sessionStorage.setItem('from', JSON.stringify(tags)); } catch { /* private browsing */ }
 const source = () => { try { return JSON.parse(sessionStorage.getItem('from')) ?? tags; } catch { return tags; } };
 
@@ -55,7 +55,11 @@ function form(f) {
     try { r = await fetch(f.dataset.send, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); out = await r.json(); } catch { r = null; }
     button.disabled = false; button.textContent = words;
     if (!r || !r.ok) { const m = out.error ?? "That didn't send. Check your connection and try again. Your answers are still here."; if (out.field) wrong(out.field, m); else status.textContent = m; return; }
-    if (f.dataset.count) count(f.dataset.count, { course: data.course ?? 'mastery' });
+    if (f.dataset.count) {
+      const course = data.course ?? 'mastery'; count(f.dataset.count, { course });
+      // Also counted as a page, because Vercel's free plan only reports pages
+      const path = `/done/${f.dataset.count}/${course}`; window.va('pageview', { route: path, path });
+    }
     const done = f.parentElement.querySelector('.done'); f.hidden = true; done.hidden = false; done.focus();
     done.scrollIntoView({ block: 'center' });
   });

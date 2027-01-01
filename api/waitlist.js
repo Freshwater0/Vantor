@@ -13,14 +13,15 @@ export async function POST(request) {
   if (courses.includes('wealth') && form.adult !== true) return reply(400, { field: 'adult', error: 'Wealth is for adults only. Tick the box to confirm you are 18 or over.' });
   const at = new Date().toISOString(); const source = sourceOf(form); const name = text(form.name, 80);
   try {
-    const { isNew } = await update(`people/${idFor(to)}.json`, (old) => {
-      const r = old ?? { email: to, first_joined: at, courses: {} };
+    let added = [];
+    await update(`people/${idFor(to)}.json`, (old) => {
+      const r = old ?? { email: to, first_joined: at, courses: {} }; added = courses.filter((c) => !r.courses[c]);
       for (const c of courses) r.courses[c] ??= { joined: at, source, ...(c === 'wealth' ? { adult_confirmed: at } : {}) };
       if (name) r.name = name;
       if (form.marketing === true && !r.marketing) r.marketing = { agreed: at, wording: MARKETING };
       delete r.unsubscribed; r.updated = at; return r;
     });
-    if (isNew) await send(to, 'You are on the VANTOR waitlist', `Thanks for joining the waitlist for ${courses.map((c) => c[0].toUpperCase() + c.slice(1)).join(' and ')}.\n\nI'll email you when it opens. There's nothing to pay and nothing else to do.\n\nAnton\n\nDon't want these emails? https://${request.headers.get('host')}/unsubscribe`);
+    if (added.length) await send(to, 'You are on the VANTOR waitlist', `Thanks for joining the waitlist for ${courses.map((c) => c[0].toUpperCase() + c.slice(1)).join(' and ')}.\n\nI'll email you when it opens. There's nothing to pay and nothing else to do.\n\nAnton\n\nDon't want these emails? https://${request.headers.get('host')}/unsubscribe`);
   } catch (e) { console.error('waitlist save failed', e?.name); return reply(503, { error: "That didn't save. Please try again in a minute." }); }
   return reply(200, { ok: true });
 }

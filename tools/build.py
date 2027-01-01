@@ -1,7 +1,8 @@
 """Writes every page into public/. Change wording here, then run: npm run pages"""
-import html, pathlib
+import html, json, pathlib
 OUT = pathlib.Path(__file__).parent.parent / 'public'
 SITE = 'https://vantor-anton.vercel.app'  # Change this when the real domain is connected
+LIVE = False  # Change to True to let Google list the public pages
 IG = 'https://www.instagram.com/anton_boona'
 
 C = {
@@ -28,17 +29,22 @@ C = {
    end='Work with me directly', small="Coaching is general education based on my own experience. I don't give financial product advice, and I can't guarantee any income or result.", cta='Apply for Mastery', href='/apply', note="Applying is free and isn't a booking. You only pay if I accept you and you decide to go ahead."),
 }
 
-def page(path, title, desc, body, cls='', og='/img/share.jpg?v=2', home=False, back=('/', 'Home'), pre=''):
+URLS = []
+def page(path, title, desc, body, cls='', og='/img/share.jpg?v=3', index=True, home=False, back=('/', 'Home'), pre=''):
     top = f'<a class="back" href="{back[0]}">&larr; {back[1]}</a>' if back else ''
+    url = SITE + ('/' if path == 'index.html' else '/' + path[:-5])
+    if index: URLS.append(url)
+    robots = '' if LIVE and index else '<meta name="robots" content="noindex">\n'
     t = f'''<!doctype html>
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>{title}</title>
+{robots}<title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="theme-color" content="#141210">
+<link rel="canonical" href="{url}">
+<meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VANTOR">
 <meta property="og:title" content="{title}">
@@ -117,7 +123,7 @@ for k, c in C.items():
 <section class="band"><h2>{c['end']}</h2><p><span data-price="{k}">{c['price']}</span>. {c['often']}.</p><a class="btn" data-buy="{k}" href="{c['href']}">{c['cta']}</a><p class="small dim">{c['small']}</p></section>
 <nav class="others" aria-label="Other courses"><span>Also from me</span>{others}</nav>
 </main>
-<div class="sticky"><p><b data-price="{k}">{c['price']}</b><span>{c['often'].split(',')[0]}</span></p><a class="btn" data-buy="{k}" href="{c['href']}">{c['cta']}</a></div>''', cls='has-sticky', back=('/#courses', 'Courses'))
+<div class="sticky"><p><b data-price="{k}">{c['price']}</b><span>{c['often'].split(',')[0]}</span></p><a class="btn" data-buy="{k}" href="{c['href']}">{c['cta']}</a></div>''', cls='has-sticky', og=f'/img/share-{k}.jpg', back=('/#courses', 'Courses'))
 
 TRAP = '<div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
 NOJS = '<noscript><p class="wrong">This form needs JavaScript. Please turn it on, or message me on Instagram.</p></noscript>'
@@ -125,6 +131,7 @@ def inp(name, label, kind='text', hint='', auto='', need=True, mx=120):
     h = f' <span class="hint" id="{name}-hint">{hint}</span>' if hint else ''
     tag = f'<textarea id="{name}" name="{name}" maxlength="{mx}"{" required" if need else ""}></textarea>' if kind == 'area' else f'<input id="{name}" name="{name}" type="{kind}" maxlength="{mx}"{f" autocomplete={auto}" if auto else ""}{" required" if need else ""}>'
     return f'<div class="field"><label class="t" for="{name}">{label}{h}</label>{tag}</div>'
+CONSENT = '<div class="field"><label class="pick"><input type="checkbox" name="consent"><span>You can use these details to read my application and get back to me.</span></label></div>'
 adultrow = lambda extra='', text='I am 18 or over': f'<div class="field" id="adult-row"{extra}><label class="pick"><input type="checkbox" name="adult"><span>{text}</span></label></div>'
 
 page('waitlist.html', 'Join the waitlist | VANTOR', "Leave your email and I'll tell you when your course opens.", f'''<main id="main" class="page"><h1>Join the waitlist</h1><p>Leave your email and I'll tell you when your course opens. It's free and there's nothing to pay now.</p>
@@ -150,10 +157,11 @@ page('apply.html', 'Apply for Mastery | VANTOR', 'Apply for private mentorship w
 {inp('experience', 'Where are you now?', 'area', "Your training or work experience. Please don't include medical details, income or bank details.", mx=1500)}
 {inp('availability', 'When are you usually free for a call?', 'area', 'Days, times and your time zone', mx=400)}
 {adultrow()}
+{CONSENT}
 <button class="btn" type="submit">Send my application</button><p class="status wrong" role="alert"></p><p class="small dim"><a href="/privacy">How I look after your details</a></p></form>
 <div class="done" tabindex="-1" hidden><h2>I have your application</h2><p>This means I've received it, not that you've been accepted. I'll read it myself, and if it looks like a fit I'll get in touch to set up a call.</p><p>There's nothing to pay now.</p><p><a href="/">Back to the home page</a></p></div></main>''', back=('/mastery', 'Mastery'))
 
-page('unsubscribe.html', 'Unsubscribe | VANTOR', 'Leave the VANTOR list.', f'''<main id="main" class="page"><h1>Unsubscribe</h1><p>Enter the email you signed up with and I'll stop emailing you.</p>
+page('unsubscribe.html', 'Unsubscribe | VANTOR', 'Leave the VANTOR list.', index=False, body=f'''<main id="main" class="page"><h1>Unsubscribe</h1><p>Enter the email you signed up with and I'll stop emailing you.</p>
 <form data-send="/api/unsubscribe" novalidate>{NOJS}{TRAP}{inp('email', 'Email', 'email', auto='email', mx=254)}
 <div class="field"><label class="pick"><input type="checkbox" name="erase"><span>Delete everything you have about me too</span></label></div>
 <button class="btn" type="submit">Unsubscribe</button><p class="status wrong" role="alert"></p></form>
@@ -166,6 +174,13 @@ page('privacy.html', 'Privacy | VANTOR', 'What VANTOR collects and why.', f'''<m
 <h2>Seeing, fixing or deleting it</h2><p>You can <a href="/unsubscribe">unsubscribe or ask me to delete everything</a> at any time. To see or fix what I have, or to make a complaint, message me on Instagram at <a href="{IG}">@anton_boona</a>. If you're not happy with my answer, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au">oaic.gov.au</a>.</p>
 <p>I keep your details until you ask me to delete them or I no longer need them for the reasons above.</p></main>''')
 
-page('404.html', 'Page not found | VANTOR', 'This page does not exist.', '<main id="main" class="page"><h1>This page isn\'t here</h1><p>The link may be old or mistyped.</p><p><a class="btn" href="/">Go to the home page</a></p></main>')
-(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\n')
+page('404.html', 'Page not found | VANTOR', 'This page does not exist.', index=False, body='<main id="main" class="page"><h1>This page isn\'t here</h1><p>The link may be old or mistyped.</p><p><a class="btn" href="/">Go to the home page</a></p></main>')
+(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\n' + (f'Sitemap: {SITE}/sitemap.xml\n' if LIVE else ''))
+(OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in URLS) + '</urlset>\n')
+# Private pages are always hidden from Google. Everything else is hidden until LIVE is True
+vj = OUT.parent / 'vercel.json'; v = json.loads(vj.read_text()); hide = {'key': 'X-Robots-Tag', 'value': 'noindex'}
+v['headers'] = [h for h in v['headers'] if h['headers'] != [hide]]
+v['headers'].insert(0, {'source': '/:p(login|logout|signup|forgot|password|adult|welcome|account|admin|buy|course|lesson|api)/:rest*' if LIVE else '/(.*)', 'headers': [hide]})
+for h in v['headers'][1:]: h['headers'] = [x for x in h['headers'] if x != hide]
+vj.write_text(json.dumps(v, indent=2) + '\n')
 print('pages written')
