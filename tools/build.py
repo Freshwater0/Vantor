@@ -28,7 +28,7 @@ C = {
    has=['Private 1:1 coaching with me', 'A way to contact me directly', 'Everything in Strength and Wealth'],
    more="We start with where you are now and where you want to be. Then we build the plan together and I help you stick to it.",
    topics=[('1:1 coaching','Private sessions with me, focused only on you and your goals.'),('Direct contact','A way to reach me between sessions. We agree how and how often before you start.'),('My network','When it suits everyone involved, I may introduce you to people I know who can help.'),('Your physical training','Everything in Strength, plus my help fitting it to your body, your level and your week.'),('Your business','Everything in Wealth, plus my help working through the steps for your own work.'),('All my resources','The routines and tools I use myself, all in one place.')],
-   end='Work with me directly', small="Coaching is general education based on my own experience. I don't give financial product advice, and I can't guarantee any income or result.", cta='Apply for Mastery', href='/apply', note="Applying is free and isn't a booking. You only pay if I accept you and you decide to go ahead."),
+   end='Work with me directly', small="Coaching is general education based on my own experience. I don't give financial product advice, and I can't guarantee any income or result.", cta='Apply for Mastery', href='/apply', note="Applying is free. You pay nothing until your place is confirmed."),
 }
 
 URLS = []
@@ -87,7 +87,7 @@ offers = ''.join(f'''<div class="offer"><h3>{c['name']}</h3><p class="dim">{c['l
 QA = [('When do the courses open?', "I haven't set a date yet. Join the waitlist and I'll email you when the course you picked opens. Joining is free, and it doesn't commit you to buying anything."),
  ('Do I need any experience?', "No. Strength covers how to begin if you've never thrown a kick, and Wealth is written for someone at the start."),
  ('Who can join?', 'Wealth and Mastery are only for adults aged 18 and over. Strength is general fitness information, so check with your doctor first if you have an injury or health condition.'),
- ('Can I buy Mastery now?', "No. You apply first and I read it myself. If it looks like a fit, we have a call. You only pay if I accept you and you decide to go ahead."),
+ ('Can I buy Mastery now?', "Mastery starts with an application. I read it myself, then we set up a call to talk through your goals. You pay nothing until your place is confirmed and you decide to go ahead."),
  ('Will I make money from Wealth?', "I can't promise that. I share what I did and what I'd do differently. What you get from it depends on you and your situation."),
  ('What about refunds and how long I get access?', "I'll publish both, in full, before anything goes on sale, so you can read them before you pay. Your rights under Australian Consumer Law always apply."),
  ('How do I ask you something?', f'Email me at {MAIL}, or message me on Instagram at <a href="{IG}">@anton_boona</a>.')]
