@@ -16,6 +16,6 @@
   // Lesson videos. Turn on R2 in Cloudflare, make a bucket called vantor-lessons, then remove the slashes from the next line
   // "r2_buckets": [{ "binding": "LESSONS", "bucket_name": "vantor-lessons" }],
   // The inbox password is a secret called SMTP_PASSWORD. ACCOUNTS: "on" opens customer logins
-  "vars": { "SITE_URL": "https://vantormastery.com", "SMTP_HOST": "mail.spacemail.com", "SMTP_PORT": "465", "SMTP_USER": "contact@vantormastery.com", "MAIL_FROM": "VANTOR <contact@vantormastery.com>", "OWNER_EMAIL": "contact@vantormastery.com", "ACCOUNTS": "off" },
+  "vars": { "SITE_URL": "https://vantormastery.com", "SMTP_HOST": "mail.spacemail.com", "SMTP_PORT": "465", "SMTP_USER": "contact@vantormastery.com", "MAIL_FROM": "Anton from VANTOR <contact@vantormastery.com>", "OWNER_EMAIL": "contact@vantormastery.com", "ACCOUNTS": "off" },
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

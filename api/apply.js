@@ -1,6 +1,7 @@
 import { readForm, reply, text, email, sourceOf } from '../lib/form.js';
 import { update, idFor } from '../lib/store.js';
 import { send } from '../lib/mail.js';
+import { applicationEmail } from '../lib/emails.js';
 
 export const CONSENT = 'You can use these details to read my application and get back to me.';
 const HELP = ['training', 'business', 'both'];
@@ -19,7 +20,7 @@ export async function POST(request) {
     await update(`applications/${idFor(to)}.json`, (old) => ({ ...a, email: to, help: form.help, contact: text(form.contact, 120), adult_confirmed: at, consent: { agreed: at, wording: CONSENT }, source: old?.source ?? sourceOf(form), ...(['approved', 'member'].includes(old?.status) ? { status: old.status, link: old.link, link_expires: old.link_expires } : { status: 'new' }), first_applied: old?.first_applied ?? at, updated: at }));
   } catch (e) { console.error('application save failed', e?.name); return reply(503, { error: "That didn't save. Your answers are still here, so please try again in a minute." }); }
   await Promise.all([
-    send(to, 'I have your Mastery application', [`Hi ${a.name},`, 'Thanks for applying. I read every application myself. This means I have it, not that you have been accepted, and there is nothing to pay.', "If it looks like a fit, I'll get in touch to set up a call.", 'Anton']),
+    send(to, ...applicationEmail('https://vantormastery.com', a.name)),
     send(process.env.OWNER_EMAIL, 'New Mastery application', ['Someone has applied for Mastery. Open the admin to read it and reply.'], { label: 'Read it', url: 'https://vantormastery.com/admin/people?show=new' }),
   ]);
   return reply(200, { ok: true });
