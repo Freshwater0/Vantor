@@ -58,3 +58,4 @@ main>.scroll,main>.grid,main>.tabs{max-width:none}
 main>details,main>.find,main>.chips{max-width:760px}
 @media(max-width:600px){.grid:has(.big){grid-template-columns:1fr 1fr;gap:10px}.big{padding:16px}.big strong{font-size:38px}.tabs{gap:0 18px}.chips>.small{width:100%}}
 .people li>div{display:flex;flex-direction:column;gap:3px;padding:16px 0;overflow-wrap:anywhere}.people li>div a{display:inline-block;padding:0;line-height:32px;text-decoration:underline;text-underline-offset:4px}.people li>div strong{font-size:16px}
+.facts{margin:14px 0 6px;max-width:760px}.facts div{display:flex;gap:16px;padding:9px 0;border-top:1px solid #3b342c}.facts dt{flex:none;width:76px;color:#bdb1a0;font-size:14px;line-height:25px}.facts dd{margin:0;overflow-wrap:anywhere;user-select:all}

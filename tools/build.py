@@ -2,6 +2,7 @@
 import html, json, pathlib
 OUT = pathlib.Path(__file__).parent.parent / 'public'
 SITE = 'https://vantormastery.com'
+COUNTRIES = json.loads((pathlib.Path(__file__).parent.parent / 'lib' / 'countries.json').read_text())
 LIVE = True  # Change to False to hide every page from Google
 IG = 'https://www.instagram.com/anton_boona'
 MAIL = '<a href="mailto:contact@vantormastery.com">contact@vantormastery.com</a>'
@@ -129,9 +130,9 @@ TRAP = '<div class="trap" aria-hidden="true"><label>Leave this empty <input type
 NOJS = '<noscript><p class="wrong">This form needs JavaScript. Please turn it on, or message me on Instagram.</p></noscript>'
 def inp(name, label, kind='text', hint='', auto='', need=True, mx=120):
     h = f' <span class="hint" id="{name}-hint">{hint}</span>' if hint else ''
-    tag = f'<textarea id="{name}" name="{name}" maxlength="{mx}"{" required" if need else ""}></textarea>' if kind == 'area' else f'<input id="{name}" name="{name}" type="{kind}" maxlength="{mx}"{f" autocomplete={auto}" if auto else ""}{" required" if need else ""}>'
+    tag = f'<textarea id="{name}" name="{name}" maxlength="{mx}"{" required" if need else ""}></textarea>' if kind == 'area' else f'<input id="{name}" name="{name}" type="{'text' if kind == 'number' else kind}"{' inputmode="numeric"' if kind == 'number' else ''} maxlength="{mx}"{f" autocomplete={auto}" if auto else ""}{" required" if need else ""}>'
     return f'<div class="field"><label class="t" for="{name}">{label}{h}</label>{tag}</div>'
-CONSENT = '<div class="field"><label class="pick"><input type="checkbox" name="consent"><span>You can use these details to read my application and get back to me.</span></label></div>'
+CONSENT = '<div class="field"><label class="pick"><input type="checkbox" name="consent"><span>You can use these details to read my application, and call, message or email me about it.</span></label></div>'
 adultrow = lambda extra='', text='I am 18 or over': f'<div class="field" id="adult-row"{extra}><label class="pick"><input type="checkbox" name="adult"><span>{text}</span></label></div>'
 
 page('waitlist.html', 'Join the waitlist | VANTOR', "Leave your email and I'll tell you when your course opens.", f'''<main id="main" class="page"><h1>Join the waitlist</h1><p>Leave your email and I'll tell you when your course opens. It's free and there's nothing to pay now.</p>
@@ -148,18 +149,17 @@ page('waitlist.html', 'Join the waitlist | VANTOR', "Leave your email and I'll t
 <p class="small dim">I only use your details for this. <a href="/privacy">How I look after them</a>. Want 1:1 mentorship? <a href="/apply">Apply for Mastery</a>.</p></form>
 <div class="done" tabindex="-1" hidden><h2>You're on the list</h2><p>I'll email you when your course opens. There's nothing else to do.</p><p><a href="/">Back to the home page</a></p></div></main>''')
 
-page('apply.html', 'Apply for Mastery | VANTOR', 'Apply for private mentorship with Anton Boonaragorn.', f'''<main id="main" class="page"><h1>Apply for Mastery</h1><p>Tell me about you. I read every application myself. Applying is free, and it isn't a booking.</p><p class="dim"><span data-price="mastery">$1,000 AUD</span> a month if I accept you and you decide to go ahead.</p>
+page('apply.html', 'Apply for Mastery | VANTOR', 'Apply for private mentorship with Anton Boonaragorn.', f'''<main id="main" class="page"><h1>Apply for Mastery</h1><p>This is where it starts. I read every application myself, and applying is free.</p><p class="dim"><span data-price="mastery">$1,000 AUD</span> a month. You pay nothing until your place is confirmed.</p>
 <form data-send="/api/apply" novalidate>{NOJS}{TRAP}
 {inp('name', 'Your name', auto='name', mx=80)}{inp('email', 'Email', 'email', auto='email', mx=254)}
-{inp('contact', 'Another way to reach you (optional)', hint='Your phone number or Instagram', need=False)}
+{inp('phone', 'Phone number', 'tel', 'Include your country code, such as +61', auto='tel', mx=30)}
+<div class="field"><label class="t" for="country">Country</label><select id="country" name="country" autocomplete="country-name" required><option value="">Choose your country</option>{''.join(f'<option>{html.escape(c)}</option>' for c in ['Australia'] + [c for c in COUNTRIES if c != 'Australia'])}</select></div>
+{inp('age', 'Age', 'number', 'Mastery is for adults aged 18 and over', mx=3)}
 <fieldset class="field"><legend>What do you want help with?</legend>{''.join(f'<label class="pick"><input type="radio" name="help" value="{v}"><span>{t}</span></label>' for v, t in (('training', 'My training'), ('business', 'My business'), ('both', 'Both')))}</fieldset>
-{inp('goals', 'What do you want to achieve?', 'area', mx=1500)}
-{inp('experience', 'Where are you now?', 'area', "Your training or work experience. Please don't include medical details, income or bank details.", mx=1500)}
-{inp('availability', 'When are you usually free for a call?', 'area', 'Days, times and your time zone', mx=400)}
-{adultrow()}
+{inp('about', 'Tell us about you', 'area', "Where you are now, what you want to achieve and why you're ready. Please don't include medical, income or bank details.", mx=3000)}
 {CONSENT}
 <button class="btn" type="submit">Send my application</button><p class="status wrong" role="alert"></p><p class="small dim"><a href="/privacy">How I look after your details</a></p></form>
-<div class="done" tabindex="-1" hidden><h2>I have your application</h2><p>This means I've received it, not that you've been accepted. I'll read it myself, and if it looks like a fit I'll get in touch to set up a call.</p><p>There's nothing to pay now.</p><p><a href="/">Back to the home page</a></p></div></main>''', back=('/mastery', 'Mastery'))
+<div class="done" tabindex="-1" hidden><h2>You've taken a step in the right direction</h2><p>My team has your application. I'll read it myself, then we'll be in touch to set up your call.</p><p>I'm looking forward to working with you. Keep your phone close.</p><p class="small dim">There's nothing to pay until your place is confirmed.</p><p><a href="/">Back to the home page</a></p></div></main>''', back=('/mastery', 'Mastery'))
 
 page('unsubscribe.html', 'Unsubscribe | VANTOR', 'Leave the VANTOR list.', index=False, body=f'''<main id="main" class="page"><h1>Unsubscribe</h1><p>Enter the email you signed up with and I'll stop emailing you.</p>
 <form data-send="/api/unsubscribe" novalidate>{NOJS}{TRAP}{inp('email', 'Email', 'email', auto='email', mx=254)}
@@ -168,8 +168,8 @@ page('unsubscribe.html', 'Unsubscribe | VANTOR', 'Leave the VANTOR list.', index
 <div class="done" tabindex="-1" hidden><h2>Done</h2><p>If that address was on my list, I won't email it again. If you asked me to delete your details, I'll do that too.</p><p><a href="/">Back to the home page</a></p></div></main>''')
 
 page('privacy.html', 'Privacy | VANTOR', 'What VANTOR collects and why.', f'''<main id="main" class="page"><h1>Privacy</h1><p>VANTOR is run by Anton Boonaragorn. This covers the waitlist and Mastery applications. I'll update it before anything goes on sale.</p>
-<h2>What I collect</h2><ul><li><strong>Waitlist:</strong> your email, your first name if you give it, the course you picked, and whether you said you're 18 or over and want tips and offers.</li><li><strong>Mastery applications:</strong> your name, contact details and answers.</li><li><strong>Emails from this website:</strong> which ones I sent you and when.</li><li><strong>Where you came from:</strong> if you followed a tagged link, such as one in a post, I save which post it was with your sign-up.</li><li><strong>Visits:</strong> I count page views and clicks, and which site or post they came from, without cookies. Your name, email and answers are never part of this.</li></ul>
-<h2>Why</h2><ul><li>To tell you when your course opens.</li><li>To read your application and get back to you.</li><li>To send tips and offers, only if you ticked that box.</li></ul><p>I don't sell your details.</p>
+<h2>What I collect</h2><ul><li><strong>Waitlist:</strong> your email, your first name if you give it, the course you picked, and whether you said you're 18 or over and want tips and offers.</li><li><strong>Mastery applications:</strong> your name, email, phone number, country, age and answers.</li><li><strong>Emails from this website:</strong> which ones I sent you and when.</li><li><strong>Where you came from:</strong> if you followed a tagged link, such as one in a post, I save which post it was with your sign-up.</li><li><strong>Visits:</strong> I count page views and clicks, and which site or post they came from, without cookies. Your name, email and answers are never part of this.</li></ul>
+<h2>Why</h2><ul><li>To tell you when your course opens.</li><li>To read your application, check you're 18 or over, and call, message or email you about it.</li><li>To send tips and offers, only if you ticked that box.</li></ul><p>I don't sell your details.</p>
 <h2>Where it's kept</h2><p>The website and your details are hosted by Cloudflare, a US company. Sign-ups are kept in a private database set to its Oceania region. They can't be opened from the website without a password. Emails are sent through Spaceship, also a US company.</p>
 <h2>Seeing, fixing or deleting it</h2><p>You can <a href="/unsubscribe">unsubscribe or ask me to delete everything</a> at any time. To see or fix what I have, or to make a complaint, email me at {MAIL}. If you're not happy with my answer, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au">oaic.gov.au</a>.</p>
 <p>I keep your details until you ask me to delete them or I no longer need them for the reasons above.</p></main>''')
