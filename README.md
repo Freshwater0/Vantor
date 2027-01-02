@@ -7,7 +7,7 @@ Pre-launch site: home, course pages, waitlist, Mastery applications. Hosted on C
 - **Settings:** in Cloudflare, open Workers > vantor > Settings > Variables and Secrets. Add passwords and keys as Secrets.
 - **Admin:** `/admin`. Everyone who signs up or applies is under People, sorted into groups. It works without email connected.
 - **Who can log in:** admins invite each other under More > Who can log in. Invite links work once. If everybody is locked out, add a row to `invites` in the D1 database: `hash` is the SHA-256 of a long random code, `role` is `owner`, `expires_at` is a Unix time. Then open `/admin/invite?t=THE-CODE`.
-- **Emails** go through the Spacemail inbox `contact@vantormastery.com`. Add its password as a secret called `SMTP_PASSWORD`. The other mail settings are in `wrangler.jsonc`. To check it: admin > More > Check email. Until then sign-ups are saved but no email is sent. Spacemail allows 500 emails an hour, or 20 on a free or trial inbox.
+- **Emails** go through the Spacemail inbox `contact@vantormastery.com`. Add its password as a secret called `SMTP_PASSWORD`. The other mail settings are in `wrangler.jsonc`. To check it, and see what was sent: admin > More > Emails. Until then sign-ups are saved but no email is sent. Spacemail allows 500 emails an hour, or 20 on a free or trial inbox.
 - **Where sign-ups live:** the private D1 database `vantor`, in the `records` table.
 - **Hide from Google:** set `LIVE = False` in `tools/build.py`, run `npm run pages`, push.
 - **Visits:** counted in the database by day, page and source, with no cookies or personal details. Shown in the admin under More > Numbers.
