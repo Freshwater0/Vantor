@@ -8,23 +8,23 @@ IG = 'https://www.instagram.com/anton_boona'
 MAIL = '<a href="mailto:contact@vantormastery.com">contact@vantormastery.com</a>'
 
 C = {
- 'strength': dict(name='Strength', label='Fitness &amp; Muay Thai', price='$200 AUD', often='One-off payment', alt='Anton beside a boxing ring in fight shorts and gloves', at='50% 30%', pic='50% 16%',
+ 'strength': dict(name='Strength', label='Fitness &amp; Muay Thai', price='$200 AUD', often='One-off payment, lifetime access', alt='Anton beside a boxing ring in fight shorts and gloves', at='50% 30%', pic='50% 16%',
    title='Strength: gym and Muay Thai course', desc="My gym routines, how I train Muay Thai, and the fight gyms and coaches I rate.",
    lead="The routines that built my body, how I train Muay Thai, and the gyms and coaches I'd send a close friend to.",
    has=['My full gym routines', 'How I train Muay Thai, and how to start', 'The coaches and fight gyms I rate'],
    more="This is everything I know about getting strong, staying healthy and learning to fight. I've been to every place I recommend. If I don't rate it, it isn't in here.",
    topics=[('My full gym routines','Every session I do, with the exercises, sets and reps, and how I build them up over time.'),('How I got in shape','What I did from the start, what worked, and the daily health habits that keep me here.'),('My Muay Thai training',"How I learnt, how I train now, and how to begin if you've never thrown a kick."),('The best coaches and fight gyms',"The ones I've trained with in person, what each is best at, and who I'd send there."),('Hidden places worth the trip',"Small, niche spots around the world that I've been to myself and approve of."),('My tips and tricks','The small details in technique, training and recovery that made the biggest difference for me.')],
    end='Train the way I train', small='This is general fitness information. If you have an injury or health condition, check with your doctor before you start.', cta='Join the waitlist', href='/waitlist?course=strength', note="Not on sale yet. Join the waitlist and I'll email you when it opens."),
- 'wealth': dict(name='Wealth', label='Business education (18+)', price='$250 AUD', often='One-off payment', alt='Anton in a pale dress shirt beside a desk', at='66% 20%', pic='50% 14%',
+ 'wealth': dict(name='Wealth', label='Business education (18+)', price='$250 AUD', often='One-off payment, lifetime access', alt='Anton in a pale dress shirt beside a desk', at='66% 20%', pic='50% 14%',
    title='Wealth: business course for adults', desc='What I did to build my income, step by step, and what I still do today. For adults 18 and over.',
    lead="What I did to build my income, what I still do today, and the order I'd do it in if I had to start again.",
    has=['Each stage I went through, in order', 'How I save, spend and decide', 'A plan you fit to your own skills and time'],
    more="I made my money young, and I'm still building on it. I wrote this for someone starting where I started, who wants to earn more and have a real say in how they live.",
    topics=[('Where I started',"What I had, what I didn't have, and the first move I made."),('What I did, step by step','Each stage in order, with the reasons behind it, so you can follow the path and not just the result.'),('What I still do today','How I earn now, how I spend my week, and what I keep putting time and money into.'),('My money habits',"How I save, spend and decide what's worth it."),("What I'd do differently",'The mistakes I made, so you can avoid them.'),('Your own plan','How to take my steps and fit them to your skills and your time.')],
    end='Start with the first step', small="This is general information about my own experience, not financial advice. Your results will depend on you and your situation, and I can't guarantee any income.", cta='Join the waitlist', href='/waitlist?course=wealth', note="Not on sale yet. Join the waitlist and I'll email you when it opens."),
- 'mastery': dict(name='Mastery', label='Private mentorship', price='$1,000 AUD', often='Every month, by application', alt='Anton standing beside a silver car in an underground car park', at='35% 40%', pic='50% 12%',
-   title='Mastery: 1:1 mentorship with Anton', desc='Private coaching with me in your training and your business. By application only, for adults 18 and over.',
-   lead='I coach you one on one, in your training and in building your business. You apply first, and I read every application myself.',
+ 'mastery': dict(name='Mastery', label='Private mentorship', price='$1,000 AUD', often='Every month until you cancel', alt='Anton standing beside a silver car in an underground car park', at='35% 40%', pic='50% 12%',
+   title='Mastery: 1:1 mentorship with Anton', desc='Private coaching with me in your training and your business. For adults 18 and over.',
+   lead='I coach you one on one, in your training and in building your business.',
    has=['Private 1:1 coaching with me', 'A way to contact me directly', 'Everything in Strength and Wealth'],
    more="We start with where you are now and where you want to be. Then we build the plan together and I help you stick to it.",
    topics=[('1:1 coaching','Private sessions with me, focused only on you and your goals.'),('Direct contact','A way to reach me between sessions. We agree how and how often before you start.'),('My network','When it suits everyone involved, I may introduce you to people I know who can help.'),('Your physical training','Everything in Strength, plus my help fitting it to your body, your level and your week.'),('Your business','Everything in Wealth, plus my help working through the steps for your own work.'),('All my resources','The routines and tools I use myself, all in one place.')],
@@ -89,20 +89,21 @@ QA = [('When do the courses open?', "I haven't set a date yet. Join the waitlist
  ('Who can join?', 'Wealth and Mastery are only for adults aged 18 and over. Strength is general fitness information, so check with your doctor first if you have an injury or health condition.'),
  ('Can I buy Mastery now?', "Mastery starts with an application. I read it myself, then we set up a call to talk through your goals. You pay nothing until your place is confirmed and you decide to go ahead."),
  ('Will I make money from Wealth?', "I can't promise that. I share what I did and what I'd do differently. What you get from it depends on you and your situation."),
- ('What about refunds and how long I get access?', "I'll publish both, in full, before anything goes on sale, so you can read them before you pay. Your rights under Australian Consumer Law always apply."),
+ ('What about refunds and how long I get access?', "You pay once for Strength or Wealth and keep what you bought for life. New content I make later may be sold separately. I'll publish the refund policy in full before anything goes on sale. Your rights under Australian Consumer Law always apply."),
  ('How do I ask you something?', f'Email me at {MAIL}, or message me on Instagram at <a href="{IG}">@anton_boona</a>.')]
-# data-before shows until Strength and Wealth are both on sale, then data-after takes its place (public/site.js swaps them)
-LATER = {QA[0][0]: ('How do I get a course?', 'Pick Strength or Wealth and pay once by card, Apple Pay or Google Pay. Your account opens as soon as you have paid.'),
- QA[5][0]: (QA[5][0], 'Read the <a href="/terms">terms</a> and <a href="/refunds">refund policy</a> before you pay. Your rights under Australian Consumer Law always apply.')}
+# data-before shows until that thing is on sale, then data-after takes its place (public/site.js swaps them)
+LATER = {QA[0][0]: ('courses', 'How do I get a course?', 'Pick Strength or Wealth and pay once by card, Apple Pay or Google Pay. Your account opens as soon as you have paid.'),
+ QA[3][0]: ('mastery', 'How do I join Mastery?', 'Fill in a short form, then pay for your first month. After that we set up your first call and get to work. It renews every month until you cancel, and you can cancel any time from your account.'),
+ QA[5][0]: ('courses', QA[5][0], 'You pay once for Strength or Wealth and keep what you bought for life. New content I make later may be sold separately. Read the <a href="/terms">terms</a> and <a href="/refunds">refund policy</a> before you pay. Your rights under Australian Consumer Law always apply.')}
 ask = lambda q, a, flag='': f'<details{flag}><summary>{q}</summary><p>{a}</p></details>'
-faq = ''.join(ask(q, a, ' data-before') + ask(*LATER[q], ' data-after hidden') if q in LATER else ask(q, a) for q, a in QA)
+faq = ''.join(ask(q, a, f' data-before="{LATER[q][0]}"') + ask(*LATER[q][1:], f' data-after="{LATER[q][0]}" hidden') if q in LATER else ask(q, a) for q, a in QA)
 
 page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn', 'Courses in fitness, Muay Thai and business, and private mentorship, from Anton Boonaragorn.', f'''<main id="main">
 <div class="hero" id="top"><header class="top"><a class="home" href="/"><img src="/img/wordmark.svg" width="220" height="40" alt="VANTOR home"></a></header>
 <div class="say"><h1><span>Build your physique.</span> <span>Build your income.</span> <span>Master yourself.</span></h1><p>Courses and private mentorship with Anton Boonaragorn</p></div>
 <div class="cards">
 {cards}</div>
-<div class="act"><button type="button" class="plain" id="clips" hidden>Pause clips</button><a class="btn" data-before href="/waitlist">Join the waitlist</a><a class="btn" data-after hidden href="#courses">Choose your course</a></div></div>
+<div class="act"><button type="button" class="plain" id="clips" hidden>Pause clips</button><a class="btn" data-before="courses" href="/waitlist">Join the waitlist</a><a class="btn" data-after="courses" hidden href="#courses">Choose your course</a></div></div>
 <section id="video" aria-label="Welcome video"><video data-wide="/video/intro.mp4" data-tall="/video/intro-tall.mp4" muted playsinline loop preload="none" aria-label="Anton training, driving and dressing for work, set to music. There is no speech."></video>
 <div id="cover"><picture><source media="(max-aspect-ratio:4/5)" srcset="/img/intro-cover-tall.webp"><img src="/img/intro-cover.webp" alt="" loading="lazy"></picture><h2>Welcome to <img src="/img/wordmark.svg" width="640" height="116" alt="VANTOR"></h2></div>
 <div class="controls"><button type="button" class="btn" id="play">Play video</button><button type="button" class="btn" id="sound" hidden>Turn sound on</button></div></section>
@@ -110,8 +111,8 @@ page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn'
 {offers}</div></div></section>
 <section style="padding-top:0"><div class="inner about"><img src="/img/anton.webp?v=3" alt="Anton standing beside a silver car in an underground car park" loading="lazy" width="1100" height="1292"><div><h2>I'm Anton</h2><p>VANTOR is where I share the routines, the steps and the people behind my health, my Muay Thai and my wealth.</p><p>I only teach what I've done myself, and I only recommend places I've been to.</p></div></div></section>
 <section style="padding-top:0"><div class="inner"><h2>Questions</h2><div class="faq">{faq}</div></div></section>
-<section class="band" data-before><h2>Hear first when it opens</h2><p>Pick your course and leave your email. It's free, and you can leave the list any time.</p><a class="btn" href="/waitlist">Join the waitlist</a></section>
-<section class="band" data-after hidden><h2>Ready to start?</h2><p>Pick your course, pay once and start today.</p><a class="btn" href="#courses">Choose your course</a></section>
+<section class="band" data-before="courses"><h2>Hear first when it opens</h2><p>Pick your course and leave your email. It's free, and you can leave the list any time.</p><a class="btn" href="/waitlist">Join the waitlist</a></section>
+<section class="band" data-after="courses" hidden><h2>Ready to start?</h2><p>Pick your course, pay once and start today.</p><a class="btn" href="#courses">Choose your course</a></section>
 </main>''', home=True)
 
 PHOTOS = '<div class="shots">' + ''.join(f'<img src="/img/train-{n}.webp" width="640" height="800" loading="lazy" alt="{a}">' for n, a in (('boxing', 'Anton throwing punches in white boxing gloves'), ('ring', 'Anton drinking water beside a boxing ring'), ('stretch', 'Anton stretching before training'))) + '</div>'
@@ -154,7 +155,7 @@ page('waitlist.html', 'Join the waitlist | VANTOR', "Leave your email and I'll t
 <p class="small dim">I only use your details for this. <a href="/privacy">How I look after them</a>. Want 1:1 mentorship? <a href="/apply">Apply for Mastery</a>.</p></form>
 <div class="done" tabindex="-1" hidden><h2>You're on the list</h2><p>I'll email you when your course opens. There's nothing else to do.</p><p><a href="/">Back to the home page</a></p></div></main>''')
 
-page('apply.html', 'Apply for Mastery | VANTOR', 'Apply for private mentorship with Anton Boonaragorn.', f'''<main id="main" class="page"><h1>Apply for Mastery</h1><p>This is where it starts. I read every application myself, and applying is free.</p><p class="dim"><span data-price="mastery">$1,000 AUD</span> a month. You pay nothing until your place is confirmed.</p>
+page('apply.html', 'Apply for Mastery | VANTOR', 'Apply for private mentorship with Anton Boonaragorn.', f'''<main id="main" class="page"><h1><span data-before="mastery">Apply for</span><span data-after="mastery" hidden>Join</span> Mastery</h1><p data-before="mastery">This is where it starts. I read every application myself, and applying is free.</p><p data-after="mastery" hidden>This is where it starts. Tell me about you, pay for your first month, and we get to work.</p><p class="dim"><span data-price="mastery">$1,000 AUD</span> a month<span data-before="mastery">. You pay nothing until your place is confirmed.</span><span data-after="mastery" hidden> until you cancel. You'll see everything before you pay.</span></p>
 <form data-send="/api/apply" novalidate>{NOJS}{TRAP}
 {inp('name', 'Your name', auto='name', mx=80)}{inp('email', 'Email', 'email', auto='email', mx=254)}
 {inp('phone', 'Phone number', 'tel', 'Include your country code, such as +61', auto='tel', mx=30)}
@@ -163,7 +164,7 @@ page('apply.html', 'Apply for Mastery | VANTOR', 'Apply for private mentorship w
 <fieldset class="field"><legend>What do you want help with?</legend>{''.join(f'<label class="pick"><input type="radio" name="help" value="{v}"><span>{t}</span></label>' for v, t in (('training', 'My training'), ('business', 'My business'), ('both', 'Both')))}</fieldset>
 {inp('about', 'Tell us about you', 'area', "Where you are now, what you want to achieve and why you're ready. Please don't include medical, income or bank details.", mx=3000)}
 {CONSENT}
-<button class="btn" type="submit">Send my application</button><p class="status wrong" role="alert"></p><p class="small dim"><a href="/privacy">How I look after your details</a></p></form>
+<button class="btn" type="submit" data-pay="Continue to payment">Send my application</button><p class="status wrong" role="alert"></p><p class="small dim"><a href="/privacy">How I look after your details</a></p></form>
 <div class="done" tabindex="-1" hidden><h2>You've taken a step in the right direction</h2><p>My team has your application. I'll read it myself, then we'll be in touch to set up your call.</p><p>I'm looking forward to working with you. Keep your phone close.</p><p class="small dim">There's nothing to pay until your place is confirmed.</p><p><a href="/">Back to the home page</a></p></div></main>''', back=('/mastery', 'Mastery'))
 
 page('unsubscribe.html', 'Unsubscribe | VANTOR', 'Leave the VANTOR list.', index=False, body=f'''<main id="main" class="page"><h1>Unsubscribe</h1><p>Enter the email you signed up with and I'll stop emailing you.</p>

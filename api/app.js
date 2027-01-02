@@ -6,7 +6,7 @@ import { memberRoutes, sampleRoutes } from '../lib/site/members.js';
 import { adminRoutes } from '../lib/site/admin.js';
 import { currentStaff } from '../lib/site/staff.js';
 import { adultRoutes } from '../lib/site/adult.js';
-import { onSale, priceOf, settingsOf } from '../lib/site/settings.js';
+import { finished, onSale, priceOf, settingsOf } from '../lib/site/settings.js';
 import { environment } from '../lib/site/env.js';
 
 const quiet = (r, extra = {}) => { const h = new Headers(r.headers); if (!h.has('cache-control')) h.set('cache-control', 'no-store'); for (const [k, v] of Object.entries(extra)) h.set(k, v); return new Response(r.body, { status: r.status, headers: h }); };
@@ -16,7 +16,7 @@ async function offers(env) {
   if (!s) return Response.json({}, { status: 503 });
   const samples = env.open ? (await env.DB.prepare('SELECT id, product, title FROM lessons WHERE sample = 1 AND published = 1 ORDER BY position').all()).results : [];
   const keys = ['strength', 'wealth', 'mastery'];
-  return Response.json({ accounts: env.open, prices: Object.fromEntries(keys.map((k) => [k, priceOf(s, k).replace(' a month', '')])), on: Object.fromEntries(keys.map((k) => [k, onSale(env, s, k)])), samples, policies: Boolean(s.terms && s.refunds) }, { headers: { 'cache-control': 'public, s-maxage=30' } });
+  return Response.json({ accounts: env.open, prices: Object.fromEntries(keys.map((k) => [k, priceOf(s, k).replace(' a month', '')])), on: Object.fromEntries(keys.map((k) => [k, onSale(env, s, k)])), samples, policies: finished(s.terms) && finished(s.refunds) }, { headers: { 'cache-control': 'public, s-maxage=30' } });
 }
 
 const soon = () => page('Opening soon', '<h1>Accounts open at launch</h1><p>Join the waitlist and I\'ll email you when your course is ready.</p><a class="button" href="/waitlist">Join the waitlist</a>', { status: 503, photo: 'mastery', back: '/' });

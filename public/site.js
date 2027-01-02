@@ -17,14 +17,15 @@ for (const f of document.querySelectorAll('form[data-send]')) form(f);
 if (document.querySelector('[data-price],[data-buy]')) fetch('/offers').then((r) => (r.ok ? r.json() : null)).then((o) => {
   if (!o?.prices) return;
   for (const e of document.querySelectorAll('[data-price]')) e.textContent = o.prices[e.dataset.price];
-  for (const k of ['strength', 'wealth']) if (o.on[k]) {
-    for (const e of document.querySelectorAll(`[data-buy=${k}]`)) { e.href = `/buy/${k}`; e.textContent = `Get ${k[0].toUpperCase()}${k.slice(1)}`; e.removeAttribute('aria-label'); }
-    for (const e of document.querySelectorAll(`[data-note=${k}]`)) e.textContent = 'Pay once. Your account opens as soon as you have paid.';
+  for (const k of ['strength', 'wealth', 'mastery']) if (o.on[k]) {
+    for (const e of document.querySelectorAll(`[data-buy=${k}]`)) { e.href = k === 'mastery' ? '/apply' : `/buy/${k}`; e.textContent = `${k === 'mastery' ? 'Join' : 'Get'} ${k[0].toUpperCase()}${k.slice(1)}`; e.removeAttribute('aria-label'); }
+    for (const e of document.querySelectorAll(`[data-note=${k}]`)) e.textContent = k === 'mastery' ? 'Fill in a short form, then pay for your first month. Cancel any time from your account.' : 'Pay once and keep it for life. Your account opens as soon as you have paid.';
   }
-  if (o.on.strength && o.on.wealth) { // nothing left to wait for
-    for (const e of document.querySelectorAll('[data-before]')) e.hidden = true;
-    for (const e of document.querySelectorAll('[data-after]')) e.hidden = false;
-  }
+  // Wording that changes at launch. "courses" means Strength and Wealth are both on sale
+  const live = { courses: o.on.strength && o.on.wealth, mastery: o.on.mastery };
+  for (const e of document.querySelectorAll('[data-before]')) e.hidden = Boolean(live[e.dataset.before]);
+  for (const e of document.querySelectorAll('[data-after]')) e.hidden = !live[e.dataset.after];
+  const pay = document.querySelector('[data-pay]'); if (pay && live.mastery && !pay.disabled) pay.textContent = pay.dataset.pay;
   for (const s of o.samples) { const note = document.querySelector(`[data-note=${s.product}]`); if (note) { const a = document.createElement('a'); a.href = `/sample/${s.id}`; a.textContent = `Watch a free lesson: ${s.title}`; note.before(a); a.className = 'sample'; } }
   const nav = document.querySelector('footer nav'); const add = (h, t) => { const a = document.createElement('a'); a.href = h; a.textContent = t; nav.append(a); };
   if (o.policies) { add('/terms', 'Terms'); add('/refunds', 'Refunds'); } if (o.accounts) add('/login', 'Log in');
@@ -46,7 +47,7 @@ if (bar && window.IntersectionObserver) {
 }
 
 function form(f) {
-  const began = Date.now(), button = f.querySelector('button'), words = button.textContent, status = f.querySelector('.status');
+  const began = Date.now(), button = f.querySelector('button'), status = f.querySelector('.status');
   const course = new URLSearchParams(location.search).get('course');
   const pick = [...f.querySelectorAll('[name=course]')].find((r) => r.value === course); if (pick) pick.checked = true;
   const adult = f.querySelector('#adult-row');
@@ -62,11 +63,12 @@ function form(f) {
     e.preventDefault(); if (button.disabled) return; clear();
     const data = { took: Date.now() - began, source: source() };
     for (const i of f.elements) if (i.name) { if (i.type === 'checkbox') data[i.name] = i.checked && !i.closest('[hidden]'); else if (i.type !== 'radio' || i.checked) data[i.name] = i.value; }
-    button.disabled = true; button.textContent = 'Sending';
+    const words = button.textContent; button.disabled = true; button.textContent = 'Sending';
     let r, out = {};
     try { r = await fetch(f.dataset.send, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); out = await r.json(); } catch { r = null; }
     button.disabled = false; button.textContent = words;
     if (!r || !r.ok) { const m = out.error ?? "That didn't send. Check your connection and try again. Your answers are still here."; if (out.field) wrong(out.field, m); else status.textContent = m; return; }
+    if (out.pay?.startsWith('/mastery/join?')) { location.assign(out.pay); return; }
     const done = f.parentElement.querySelector('.done'); f.hidden = true; done.hidden = false; done.focus();
     done.scrollIntoView({ block: 'center' });
   });

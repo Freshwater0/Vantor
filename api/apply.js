@@ -1,7 +1,10 @@
 import { readForm, reply, text, email, sourceOf } from '../lib/form.js';
 import { update, idFor } from '../lib/store.js';
 import { send } from '../lib/mail.js';
-import { applicationEmail } from '../lib/emails.js';
+import { applicationEmail, unpaidEmail } from '../lib/emails.js';
+import { environment } from '../lib/site/env.js';
+import { onSale, priceOf, settingsOf } from '../lib/site/settings.js';
+import { newToken, now, sha } from '../lib/site/core.js';
 import COUNTRIES from '../lib/countries.json' with { type: 'json' };
 
 export const CONSENT = 'You can use these details to read my application, and call, message or email me about it.';
@@ -20,12 +23,16 @@ export async function POST(request) {
   const about = text(form.about, 3000); if (!about) return no('about', 'Tell us about you and what you want to achieve.');
   if (form.consent !== true) return no('consent', 'Tick the box so we can read your application and contact you.');
   const at = new Date().toISOString();
+  // Once Mastery is on sale they go straight from this form to payment. Anyone Anton has turned down goes back to him first
+  const secret = `${idFor(to)}.${newToken()}`; let pay = '', price = '';
+  let open = false; // If settings can't be read, the application is still saved
+  try { const site = environment(); const s = await settingsOf(site); open = onSale(site, s, 'mastery'); price = priceOf(s, 'mastery'); } catch (e) { console.error('settings unavailable', e?.message); }
   try {
-    await update(`applications/${idFor(to)}.json`, (old) => ({ name, email: to, phone, country, age, help: form.help, about, adult_confirmed: at, consent: { agreed: at, wording: CONSENT }, source: old?.source ?? sourceOf(form), ...(['approved', 'member'].includes(old?.status) ? { status: old.status, link: old.link, link_expires: old.link_expires } : { status: 'new' }), first_applied: old?.first_applied ?? at, updated: at }));
+    await update(`applications/${idFor(to)}.json`, (old) => { pay = open && old?.status !== 'declined' ? `/mastery/join?t=${secret}` : ''; return { name, email: to, phone, country, age, help: form.help, about, adult_confirmed: at, consent: { agreed: at, wording: CONSENT }, source: old?.source ?? sourceOf(form), ...(['approved', 'member'].includes(old?.status) ? { status: old.status, link: old.link, link_expires: old.link_expires } : { status: 'new' }), first_applied: old?.first_applied ?? at, updated: at, ...(pay && { pay: sha(secret), pay_expires: now() + 14 * 86400 }) }; });
   } catch (e) { console.error('application save failed', e?.name); return reply(503, { error: "That didn't save. Your answers are still here, so please try again in a minute." }); }
   await Promise.all([
-    send(to, ...applicationEmail('https://vantormastery.com', name)),
-    send(process.env.OWNER_EMAIL, 'New Mastery application', ['Someone has applied for Mastery. Open the admin to read it and reply.'], { label: 'Read it', url: 'https://vantormastery.com/admin/people?show=new' }),
+    send(to, ...(pay ? unpaidEmail(name, price, `https://vantormastery.com${pay}`) : applicationEmail('https://vantormastery.com', name))),
+    send(process.env.OWNER_EMAIL, 'New Mastery application', [pay ? "Someone has filled in the Mastery form and gone to payment. You'll get another email if they pay." : 'Someone has applied for Mastery. Open the admin to read it and reply.'], { label: 'Read it', url: 'https://vantormastery.com/admin/people?show=new' }),
   ]);
-  return reply(200, { ok: true });
+  return reply(200, { ok: true, ...(pay && { pay }) });
 }
