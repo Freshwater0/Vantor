@@ -5,6 +5,11 @@
   "outputDirectory": "public",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://vantormastery.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "destination": "https://vantormastery.com/:path*",
       "permanent": true
