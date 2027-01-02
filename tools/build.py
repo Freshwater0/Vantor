@@ -99,8 +99,8 @@ page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn'
 <div class="cards">
 {cards}</div>
 <div class="act"><button type="button" class="plain" id="clips" hidden>Pause clips</button><a class="btn" href="/waitlist">Join the waitlist</a></div></div>
-<section id="video" aria-label="Welcome video"><video data-wide="/video/intro.mp4" data-tall="/video/intro-tall.mp4" muted playsinline loop preload="none" aria-label="Anton training, driving and dressing for work, set to music. There is no speech."></video>
-<div id="cover"><picture><source media="(max-aspect-ratio:4/5)" srcset="/img/intro-cover-tall.webp"><img src="/img/intro-cover.webp" alt="" loading="lazy"></picture><h2>Welcome to <img src="/img/wordmark.svg" width="640" height="116" alt="VANTOR"></h2></div>
+<section id="video" aria-label="Welcome video"><video data-wide="/video/welcome.mp4" data-tall="/video/welcome.mp4" muted playsinline loop preload="none" aria-label="Anton stands beside a silver car in an underground car park as the VANTOR logo appears with the words Strength, Wealth, Mastery."></video>
+<div id="cover"><img src="/img/welcome-cover.webp" alt="" loading="lazy"><h2>Welcome to <img src="/img/wordmark.svg" width="640" height="116" alt="VANTOR"></h2></div>
 <div class="controls"><button type="button" class="btn" id="play">Play video</button><button type="button" class="btn" id="sound" hidden>Turn sound on</button></div></section>
 <section id="courses"><div class="inner"><h2>Choose where you start</h2><div class="offers">
 {offers}</div></div></section>
