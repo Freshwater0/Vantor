@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vantor",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "vantormastery.com", "custom_domain": true }],
+  "workers_dev": true,
+  "keep_vars": true, // settings added in the Cloudflare dashboard stay when a new version goes live
+  "assets": {
+    "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*", "/login", "/logout", "/signup", "/forgot", "/password", "/adult", "/welcome", "/account", "/account/*", "/admin", "/admin/*", "/terms", "/refunds", "/offers", "/mastery/join", "/buy/*", "/course/*", "/lesson/*", "/sample/*", "/webhooks/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "vantor", "database_id": "0dc26816-77fa-49d3-aefe-070333f23674", "migrations_dir": "migrations" }],
+  // Lesson videos. Turn on R2 in Cloudflare, make a bucket called vantor-lessons, then remove the slashes from the next line
+  // "r2_buckets": [{ "binding": "LESSONS", "bucket_name": "vantor-lessons" }],
+  "vars": { "SITE_URL": "https://vantormastery.com" },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

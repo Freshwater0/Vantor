@@ -2,7 +2,7 @@ import test from 'node:test'; import assert from 'node:assert/strict';
 import { useStore } from '../lib/store.js';
 import { POST as join } from '../api/waitlist.js'; import { POST as apply } from '../api/apply.js'; import { POST as leave } from '../api/unsubscribe.js'; import { GET as signups } from '../api/signups.js';
 const db = new Map(); let v = 0, down = false, ip = 0;
-useStore({ read: async (p) => { if (down) throw new Error('down'); await 0; return db.has(p) ? structuredClone(db.get(p)) : null; }, write: async (p, data, etag) => { await 0; if ((db.get(p)?.etag) !== etag) throw new Error('changed'); db.set(p, { data: structuredClone(data), etag: String(++v) }); }, all: async (x) => [...db.keys()].filter((k) => k.startsWith(x)) });
+useStore({ read: async (p) => { if (down) throw new Error('down'); await 0; return db.has(p) ? structuredClone(db.get(p)) : null; }, write: async (p, data, etag) => { await 0; if ((db.get(p)?.etag) !== etag) throw new Error('changed'); db.set(p, { data: structuredClone(data), etag: String(++v) }); }, every: async (x) => [...db].filter(([k]) => k.startsWith(x)).map(([, r]) => structuredClone(r)) });
 const call = async (fn, body, h = {}) => { const r = await fn(new Request('https://v.test/api', { method: 'POST', headers: { origin: 'https://v.test', host: 'v.test', 'content-type': 'application/json', 'x-forwarded-for': h.ip ?? String(++ip), ...h }, body: JSON.stringify({ took: 5000, ...body }) })); return [r.status, await r.json()]; };
 const people = () => [...db].filter(([k]) => k.startsWith('people/')).map(([, r]) => r.data);
 const app = { name: 'Test', email: 'a@b.com', goals: 'g', experience: 'e', availability: 'v', help: 'both', adult: true, consent: true };

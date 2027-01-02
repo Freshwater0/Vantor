@@ -1,14 +1,15 @@
 // Visitor counts. Nothing typed into a form is ever sent here
-window.va ??= (...a) => { (window.vaq ??= []).push(a); };
-const count = (name, data) => window.va('event', { name, data });
+const count = (what, page) => { try { navigator.sendBeacon('/api/count', JSON.stringify({ what, page, source: source().utm_source ?? came })); } catch { /* counting is never worth an error */ } };
 
 // Remember which post or ad someone came from, until they close the tab
 const tags = {};
 for (const [k, v] of new URLSearchParams(location.search)) if (/^utm_(source|medium|campaign|content|term)$/.test(k)) tags[k] = v.slice(0, 80);
 try { if (Object.keys(tags).length) sessionStorage.setItem('from', JSON.stringify(tags)); } catch { /* private browsing */ }
+let came = ''; try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) came = h; } catch { /* typed the address in */ }
 const source = () => { try { return JSON.parse(sessionStorage.getItem('from')) ?? tags; } catch { return tags; } };
 
-for (const a of document.querySelectorAll('[data-course]')) a.addEventListener('click', () => count('course_selected', { course: a.dataset.course }));
+if (!document.querySelector('[data-lost]')) count('view', location.pathname.replace(/\.html$|\/$/, '') || '/');
+for (const a of document.querySelectorAll('[data-course]')) a.addEventListener('click', () => count('course click', `/${a.dataset.course}`));
 if (document.getElementById('video')) home(document, []);
 for (const f of document.querySelectorAll('form[data-send]')) form(f);
 
@@ -55,11 +56,6 @@ function form(f) {
     try { r = await fetch(f.dataset.send, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); out = await r.json(); } catch { r = null; }
     button.disabled = false; button.textContent = words;
     if (!r || !r.ok) { const m = out.error ?? "That didn't send. Check your connection and try again. Your answers are still here."; if (out.field) wrong(out.field, m); else status.textContent = m; return; }
-    if (f.dataset.count) {
-      const course = data.course ?? 'mastery'; count(f.dataset.count, { course });
-      // Also counted as a page, because Vercel's free plan only reports pages
-      const path = `/done/${f.dataset.count}/${course}`; window.va('pageview', { route: path, path });
-    }
     const done = f.parentElement.querySelector('.done'); f.hidden = true; done.hidden = false; done.focus();
     done.scrollIntoView({ block: 'center' });
   });

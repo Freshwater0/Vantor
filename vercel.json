@@ -1,86 +1,13 @@
 {
   "framework": null,
   "buildCommand": "",
+  "installCommand": "true",
   "outputDirectory": "public",
-  "regions": [
-    "syd1"
-  ],
-  "cleanUrls": true,
-  "trailingSlash": false,
   "redirects": [
     {
-      "source": "/soon",
-      "destination": "/waitlist",
-      "permanent": false
-    },
-    {
-      "source": "/soon.html",
-      "destination": "/waitlist",
-      "permanent": false
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: https://*.private.blob.vercel-storage.com; connect-src 'self' https://vercel.com https://*.vercel-storage.com; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; base-uri 'none'; frame-ancestors 'none'"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        }
-      ]
-    },
-    {
-      "source": "/fonts/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/(img|video)/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
-      ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/:p(login|logout|signup|forgot|password|adult|welcome|account|admin|terms|refunds|offers)",
-      "destination": "/api/app?__p=/:p"
-    },
-    {
-      "source": "/:p(account|admin|buy|course|lesson|sample|webhooks)/:rest*",
-      "destination": "/api/app?__p=/:p/:rest*"
-    },
-    {
-      "source": "/mastery/join",
-      "destination": "/api/app?__p=/mastery/join"
+      "source": "/:path*",
+      "destination": "https://vantormastery.com/:path*",
+      "permanent": true
     }
   ]
 }

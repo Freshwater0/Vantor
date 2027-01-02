@@ -1,8 +1,8 @@
 """Writes every page into public/. Change wording here, then run: npm run pages"""
 import html, json, pathlib
 OUT = pathlib.Path(__file__).parent.parent / 'public'
-SITE = 'https://vantor-anton.vercel.app'  # Change this when the real domain is connected
-LIVE = False  # Change to True to let Google list the public pages
+SITE = 'https://vantormastery.com'
+LIVE = True  # Change to False to hide every page from Google
 IG = 'https://www.instagram.com/anton_boona'
 
 C = {
@@ -66,7 +66,6 @@ def page(path, title, desc, body, cls='', og='/img/share.jpg?v=3', index=True, h
     t += body + f'''
 <footer><img src="/img/monogram.svg" width="52" height="52" alt=""><nav aria-label="Footer"><a href="{IG}">Instagram: @anton_boona</a><a href="/privacy">Privacy</a><a href="/unsubscribe">Unsubscribe</a></nav></footer>
 <script src="/site.js" defer></script>
-<script src="/_vercel/insights/script.js" defer></script>
 </body>
 </html>
 '''
@@ -135,7 +134,7 @@ CONSENT = '<div class="field"><label class="pick"><input type="checkbox" name="c
 adultrow = lambda extra='', text='I am 18 or over': f'<div class="field" id="adult-row"{extra}><label class="pick"><input type="checkbox" name="adult"><span>{text}</span></label></div>'
 
 page('waitlist.html', 'Join the waitlist | VANTOR', "Leave your email and I'll tell you when your course opens.", f'''<main id="main" class="page"><h1>Join the waitlist</h1><p>Leave your email and I'll tell you when your course opens. It's free and there's nothing to pay now.</p>
-<form data-send="/api/waitlist" data-count="waitlist_joined" novalidate>{NOJS}{TRAP}
+<form data-send="/api/waitlist" novalidate>{NOJS}{TRAP}
 <fieldset class="field"><legend>Which course?</legend>
 <label class="pick"><input type="radio" name="course" value="strength"><span>Strength <span class="hint">Fitness &amp; Muay Thai, <span data-price="strength">$200 AUD</span></span></span></label>
 <label class="pick"><input type="radio" name="course" value="wealth"><span>Wealth <span class="hint">Business education for adults, <span data-price="wealth">$250 AUD</span></span></span></label>
@@ -149,7 +148,7 @@ page('waitlist.html', 'Join the waitlist | VANTOR', "Leave your email and I'll t
 <div class="done" tabindex="-1" hidden><h2>You're on the list</h2><p>I'll email you when your course opens. There's nothing else to do.</p><p><a href="/">Back to the home page</a></p></div></main>''')
 
 page('apply.html', 'Apply for Mastery | VANTOR', 'Apply for private mentorship with Anton Boonaragorn.', f'''<main id="main" class="page"><h1>Apply for Mastery</h1><p>Tell me about you. I read every application myself. Applying is free, and it isn't a booking.</p><p class="dim"><span data-price="mastery">$1,000 AUD</span> a month if I accept you and you decide to go ahead.</p>
-<form data-send="/api/apply" data-count="application_sent" novalidate>{NOJS}{TRAP}
+<form data-send="/api/apply" novalidate>{NOJS}{TRAP}
 {inp('name', 'Your name', auto='name', mx=80)}{inp('email', 'Email', 'email', auto='email', mx=254)}
 {inp('contact', 'Another way to reach you (optional)', hint='Your phone number or Instagram', need=False)}
 <fieldset class="field"><legend>What do you want help with?</legend>{''.join(f'<label class="pick"><input type="radio" name="help" value="{v}"><span>{t}</span></label>' for v, t in (('training', 'My training'), ('business', 'My business'), ('both', 'Both')))}</fieldset>
@@ -168,19 +167,21 @@ page('unsubscribe.html', 'Unsubscribe | VANTOR', 'Leave the VANTOR list.', index
 <div class="done" tabindex="-1" hidden><h2>Done</h2><p>If that address was on my list, I won't email it again. If you asked me to delete your details, I'll do that too.</p><p><a href="/">Back to the home page</a></p></div></main>''')
 
 page('privacy.html', 'Privacy | VANTOR', 'What VANTOR collects and why.', f'''<main id="main" class="page"><h1>Privacy</h1><p>VANTOR is run by Anton Boonaragorn. This covers the waitlist and Mastery applications. I'll update it before anything goes on sale.</p>
-<h2>What I collect</h2><ul><li><strong>Waitlist:</strong> your email, your first name if you give it, the course you picked, and whether you said you're 18 or over and want tips and offers.</li><li><strong>Mastery applications:</strong> your name, contact details and answers.</li><li><strong>Where you came from:</strong> if you followed a tagged link, such as one in a post, I save which post it was with your sign-up.</li><li><strong>Visits:</strong> I count page views and clicks without cookies. Your name, email and answers are never part of this.</li></ul>
+<h2>What I collect</h2><ul><li><strong>Waitlist:</strong> your email, your first name if you give it, the course you picked, and whether you said you're 18 or over and want tips and offers.</li><li><strong>Mastery applications:</strong> your name, contact details and answers.</li><li><strong>Where you came from:</strong> if you followed a tagged link, such as one in a post, I save which post it was with your sign-up.</li><li><strong>Visits:</strong> I count page views and clicks, and which site or post they came from, without cookies. Your name, email and answers are never part of this.</li></ul>
 <h2>Why</h2><ul><li>To tell you when your course opens.</li><li>To read your application and get back to you.</li><li>To send tips and offers, only if you ticked that box.</li></ul><p>I don't sell your details.</p>
-<h2>Where it's kept</h2><p>The website and your details are hosted by Vercel, a US company. The sign-up files are stored in its Sydney region, in private storage. They can't be opened from the website without a password.</p>
+<h2>Where it's kept</h2><p>The website and your details are hosted by Cloudflare, a US company. Sign-ups are kept in a private database set to its Oceania region. They can't be opened from the website without a password.</p>
 <h2>Seeing, fixing or deleting it</h2><p>You can <a href="/unsubscribe">unsubscribe or ask me to delete everything</a> at any time. To see or fix what I have, or to make a complaint, message me on Instagram at <a href="{IG}">@anton_boona</a>. If you're not happy with my answer, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au">oaic.gov.au</a>.</p>
 <p>I keep your details until you ask me to delete them or I no longer need them for the reasons above.</p></main>''')
 
-page('404.html', 'Page not found | VANTOR', 'This page does not exist.', index=False, body='<main id="main" class="page"><h1>This page isn\'t here</h1><p>The link may be old or mistyped.</p><p><a class="btn" href="/">Go to the home page</a></p></main>')
+page('404.html', 'Page not found | VANTOR', 'This page does not exist.', index=False, body='<main id="main" class="page" data-lost><h1>This page isn\'t here</h1><p>The link may be old or mistyped.</p><p><a class="btn" href="/">Go to the home page</a></p></main>')
 (OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\n' + (f'Sitemap: {SITE}/sitemap.xml\n' if LIVE else ''))
 (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in URLS) + '</urlset>\n')
-# Private pages are always hidden from Google. Everything else is hidden until LIVE is True
-vj = OUT.parent / 'vercel.json'; v = json.loads(vj.read_text()); hide = {'key': 'X-Robots-Tag', 'value': 'noindex'}
-v['headers'] = [h for h in v['headers'] if h['headers'] != [hide]]
-v['headers'].insert(0, {'source': '/:p(login|logout|signup|forgot|password|adult|welcome|account|admin|buy|course|lesson|api)/:rest*' if LIVE else '/(.*)', 'headers': [hide]})
-for h in v['headers'][1:]: h['headers'] = [x for x in h['headers'] if x != hide]
-vj.write_text(json.dumps(v, indent=2) + '\n')
+# Safety settings for every page. The worker uses the same ones for the member area
+H = {
+ 'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; base-uri 'none'; frame-ancestors 'none'",
+ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Strict-Transport-Security': 'max-age=31536000'}
+(OUT.parent / 'worker' / 'headers.json').write_text(json.dumps(H, indent=1) + '\n')
+block = lambda path, h: path + '\n' + ''.join(f'  {k}: {v}\n' for k, v in h.items())
+(OUT / '_headers').write_text(block('/*', H | ({} if LIVE else {'X-Robots-Tag': 'noindex'})) + block('https://:name.workers.dev/*', {'X-Robots-Tag': 'noindex'}) + block('/fonts/*', {'Cache-Control': 'public, max-age=31536000, immutable'}) + block('/img/*', {'Cache-Control': 'public, max-age=86400'}) + block('/video/*', {'Cache-Control': 'public, max-age=86400'}))
+(OUT / '_redirects').write_text('/soon /waitlist 302\n')
 print('pages written')
