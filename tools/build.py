@@ -182,6 +182,6 @@ H = {
  'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Strict-Transport-Security': 'max-age=31536000'}
 (OUT.parent / 'worker' / 'headers.json').write_text(json.dumps(H, indent=1) + '\n')
 block = lambda path, h: path + '\n' + ''.join(f'  {k}: {v}\n' for k, v in h.items())
-(OUT / '_headers').write_text(block('/*', H | ({} if LIVE else {'X-Robots-Tag': 'noindex'})) + block('https://:name.workers.dev/*', {'X-Robots-Tag': 'noindex'}) + block('/fonts/*', {'Cache-Control': 'public, max-age=31536000, immutable'}) + block('/img/*', {'Cache-Control': 'public, max-age=86400'}) + block('/video/*', {'Cache-Control': 'public, max-age=86400'}))
+(OUT / '_headers').write_text(block('/*', H | ({} if LIVE else {'X-Robots-Tag': 'noindex'})) + block('/fonts/*', {'Cache-Control': 'public, max-age=31536000, immutable'}) + block('/img/*', {'Cache-Control': 'public, max-age=86400'}) + block('/video/*', {'Cache-Control': 'public, max-age=86400'}))
 (OUT / '_redirects').write_text('/soon /waitlist 302\n')
 print('pages written')

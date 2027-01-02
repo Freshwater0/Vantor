@@ -5,7 +5,8 @@
   "compatibility_date": "2026-12-31",
   "compatibility_flags": ["nodejs_compat"],
   "routes": [{ "pattern": "vantormastery.com", "custom_domain": true }],
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
   "keep_vars": true, // settings added in the Cloudflare dashboard stay when a new version goes live
   "assets": {
     "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash",
