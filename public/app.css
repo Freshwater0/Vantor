@@ -48,3 +48,12 @@ p .link{display:inline;line-height:inherit;min-height:0}
 .player video{position:absolute;inset:0;width:100%;height:100%}.upload{border-top:1px solid #3b342c;padding:14px 0}.upload p{margin:6px 0 0}
 body>footer{display:flex;flex-wrap:wrap;gap:0 24px;padding:16px clamp(16px,4vw,40px);border-top:1px solid #3b342c;font-size:14px}body>footer a{line-height:44px}td form{margin:0}td button{margin:0;min-height:44px;padding:8px 14px}button[disabled]{opacity:.55}
 main>.scroll,main>.grid,main>.tabs{max-width:none}
+
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.chips>.small{width:74px}.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #5c5043;border-radius:22px;text-decoration:none;font-size:15px}.chip b{font-weight:600;color:#E7D6BE}.chip[aria-current]{background:#E7D6BE;border-color:#E7D6BE;color:#141210}.chip[aria-current] b{color:#141210}
+.find{margin:22px 0 0}.find div{display:flex;gap:10px;align-items:stretch}.find input{margin:0}.find button{margin:0}
+.people{list-style:none;padding:0;margin:0;max-width:760px}.people li{border-top:1px solid #3b342c}.people li:last-child{border-bottom:1px solid #3b342c}.people a{display:flex;flex-direction:column;gap:3px;padding:16px 0;text-decoration:none;overflow-wrap:anywhere}.people strong{font-size:18px}.people a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.tag{border:1px solid #8a7760;border-radius:12px;padding:1px 10px;font-size:13px;line-height:22px;color:#F1E9DC}.tag.hot{background:#E7D6BE;border-color:#E7D6BE;color:#141210;font-weight:600}
+.big{display:flex;flex-direction:column;text-decoration:none}.big strong{font:500 46px/1.1 'Bodoni Moda',Didot,serif;color:#E7D6BE}.big:hover{background:#2a241d}.who{margin-bottom:8px}.answers h3{font:600 15px/1.5 Montserrat,system-ui,sans-serif;margin:20px 0 2px}.answers h3:first-child{margin-top:0}.answers p{margin:0;white-space:pre-line}.answers .small{margin-top:20px}
+.copy{font-size:15px;overflow-wrap:anywhere;user-select:all;border:1px solid #8a7760;padding:12px}.empty{padding:22px;background:#211c17}.danger{margin-top:44px;max-width:760px}.danger summary{min-height:44px;line-height:44px;cursor:pointer}
+main>details,main>.find,main>.chips{max-width:760px}
+@media(max-width:600px){.grid:has(.big){grid-template-columns:1fr 1fr;gap:10px}.big{padding:16px}.big strong{font-size:38px}.tabs{gap:0 18px}.chips>.small{width:100%}}

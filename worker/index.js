@@ -2,7 +2,6 @@
 import * as app from '../api/app.js';
 import * as apply from '../api/apply.js';
 import * as count from '../api/count.js';
-import * as signups from '../api/signups.js';
 import * as unsubscribe from '../api/unsubscribe.js';
 import * as waitlist from '../api/waitlist.js';
 import { useRecords } from '../lib/store.js';
@@ -11,7 +10,7 @@ import { useDatabase } from '../lib/site/env.js';
 import { useBucket } from '../lib/site/media.js';
 import HEADERS from './headers.json';
 
-const api = { apply, count, signups, unsubscribe, waitlist };
+const api = { apply, count, unsubscribe, waitlist };
 const member = /^\/(login|logout|signup|forgot|password|adult|welcome|account|admin|terms|refunds|offers|mastery\/join|(account|admin|buy|course|lesson|sample|webhooks)\/.+)$/;
 
 export default {

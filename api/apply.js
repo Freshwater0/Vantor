@@ -20,7 +20,7 @@ export async function POST(request) {
   } catch (e) { console.error('application save failed', e?.name); return reply(503, { error: "That didn't save. Your answers are still here, so please try again in a minute." }); }
   await Promise.all([
     send(to, 'I have your Mastery application', `Hi ${a.name},\n\nThanks for applying. I read every application myself. This means I have it, not that you have been accepted, and there is nothing to pay.\n\nIf it looks like a fit, I'll get in touch to set up a call.\n\nAnton`),
-    send(process.env.OWNER_EMAIL, 'New Mastery application', 'Someone has applied for Mastery. Download the applications from your sign-ups page to read it.'),
+    send(process.env.OWNER_EMAIL, 'New Mastery application', 'Someone has applied for Mastery. Read it here: https://vantormastery.com/admin/people?show=new'),
   ]);
   return reply(200, { ok: true });
 }

@@ -5,31 +5,30 @@ Pre-launch site: home, course pages, waitlist, Mastery applications. Hosted on C
 - **Run it on your computer:** `npm install`, then `npm run dev`.
 - **Tests:** `npm test`. They run the real code in Cloudflare's own engine with a throwaway database, stand-in Stripe and stand-in email.
 - **Settings:** in Cloudflare, open Workers > vantor > Settings > Variables and Secrets. Add passwords and keys as Secrets.
-- **See sign-ups:** add the secret `ADMIN_PASSWORD` (16+ characters), then open `/api/signups` (waitlist), `/api/signups?list=mastery` (applications) or `/api/signups?list=visits` (visits). Any username works. It downloads a spreadsheet.
+- **Admin:** `/admin`. Everyone who signs up or applies is under People, sorted into groups. It works without email connected.
+- **Who can log in:** admins invite each other under More > Who can log in. Invite links work once. If everybody is locked out, add a row to `invites` in the D1 database: `hash` is the SHA-256 of a long random code, `role` is `owner`, `expires_at` is a Unix time. Then open `/admin/invite?t=THE-CODE`.
 - **Turn on emails:** add `RESEND_API_KEY`, `MAIL_FROM` and `OWNER_EMAIL`. Until then sign-ups are saved but no email is sent.
 - **Where sign-ups live:** the private D1 database `vantor`, in the `records` table.
 - **Hide from Google:** set `LIVE = False` in `tools/build.py`, run `npm run pages`, push.
-- **Visits:** counted in the database by day, page and source, with no cookies or personal details. Shown in `/admin`.
+- **Visits:** counted in the database by day, page and source, with no cookies or personal details. Shown in the admin under More > Numbers.
 - **Old address:** `vantor-anton.vercel.app` only forwards to the new one. `vercel.json` does that.
 
 ## Accounts, payments and lessons
-Needs the Workers Paid plan (US$5 a month): checking passwords safely takes more computing time than the free plan allows. The member area stays off until `ADMIN_EMAILS`, `RESEND_API_KEY` and `MAIL_FROM` are added:
+Needs the Workers Paid plan (US$5 a month): checking passwords safely takes more computing time than the free plan allows. The member area stays off until `RESEND_API_KEY` and `MAIL_FROM` are added:
 
 | Name | What it is |
 |---|---|
-| `ADMIN_EMAILS` | Anton's email. Commas between more than one |
-| `EDITOR_EMAILS` | Optional. People who may only add lessons |
 | `RESEND_API_KEY`, `MAIL_FROM` | From Resend, such as `VANTOR <hello@yourdomain.com>` |
 | `STRIPE_SECRET_KEY` | Start with the test key, `sk_test_...` |
 | `STRIPE_WEBHOOK_SECRET` | From the Stripe webhook below |
 
 **Stripe webhook:** address `https://YOUR-SITE/webhooks/stripe`, events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`, `invoice.upcoming`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`. Turn on the customer portal in Stripe so members can cancel and change cards. Under Billing > Subscriptions and emails, set the upcoming renewal event to 7 days so members get a renewal notice before each charge.
 
-**First login:** open `/signup` with the address in `ADMIN_EMAILS`, then `/admin`. Prices, policies, lessons, applications, the waitlist and the on-sale switches are all there. Nothing can be sold until the overview page says Ready.
+**Going on sale:** prices, policies and the on-sale switches are under Selling in the admin. Nothing can be sold until it says Ready.
 
 **Lesson videos:** turn on R2 in Cloudflare, make a bucket called `vantor-lessons`, then uncomment the `r2_buckets` line in `wrangler.jsonc` and push.
 
-**Backups:** the overview page has a download. Cloudflare can also rewind the database to any minute in the last 7 days (30 on the paid plan): `npx wrangler d1 time-travel restore vantor`.
+**Backups:** More > Download everything in the admin. Cloudflare can also rewind the database to any minute in the last 7 days (30 on the paid plan): `npx wrangler d1 time-travel restore vantor`.
 
 
 ## Who can open what
@@ -48,6 +47,6 @@ The owner should hold the main login, with two-step login on, for each of these:
 
 **If something goes wrong**
 - **A bad change went live:** Cloudflare > Workers > vantor > Deployments > roll back to the last good one.
-- **Lost admin login:** use `/forgot` with the address in `ADMIN_EMAILS`. To change who the admin is, change `ADMIN_EMAILS` in Cloudflare.
+- **Lost admin login:** ask another admin for a new password link, or see "Who can log in" above.
 - **Database problem:** rewind it with Time Travel (see Backups). Download a backup from `/admin` every week and before big changes.
 - **A key leaked:** make a new one in Stripe or Resend, replace it in Cloudflare, then delete the old one.
