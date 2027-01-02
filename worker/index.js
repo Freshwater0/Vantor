@@ -8,8 +8,13 @@ import { useRecords } from '../lib/store.js';
 import { useCounts } from '../lib/count.js';
 import { useDatabase } from '../lib/site/env.js';
 import { useBucket } from '../lib/site/media.js';
+import { connect } from 'cloudflare:sockets';
+import { waitUntil } from 'cloudflare:workers';
+import { useConnect } from '../lib/smtp.js';
+import { useLater } from '../lib/mail.js';
 import HEADERS from './headers.json';
 
+useConnect(connect); useLater((p) => { waitUntil(p); });
 const api = { apply, count, unsubscribe, waitlist };
 const member = /^\/(login|logout|signup|forgot|password|adult|welcome|account|admin|terms|refunds|offers|mastery\/join|(account|admin|buy|course|lesson|sample|webhooks)\/.+)$/;
 

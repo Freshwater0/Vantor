@@ -7,18 +7,17 @@ Pre-launch site: home, course pages, waitlist, Mastery applications. Hosted on C
 - **Settings:** in Cloudflare, open Workers > vantor > Settings > Variables and Secrets. Add passwords and keys as Secrets.
 - **Admin:** `/admin`. Everyone who signs up or applies is under People, sorted into groups. It works without email connected.
 - **Who can log in:** admins invite each other under More > Who can log in. Invite links work once. If everybody is locked out, add a row to `invites` in the D1 database: `hash` is the SHA-256 of a long random code, `role` is `owner`, `expires_at` is a Unix time. Then open `/admin/invite?t=THE-CODE`.
-- **Turn on emails:** add `RESEND_API_KEY`, `MAIL_FROM` and `OWNER_EMAIL`. Until then sign-ups are saved but no email is sent.
+- **Emails** go through the Spacemail inbox `contact@vantormastery.com`. Add its password as a secret called `SMTP_PASSWORD`. The other mail settings are in `wrangler.jsonc`. To check it: admin > More > Check email. Until then sign-ups are saved but no email is sent. Spacemail allows 500 emails an hour, or 20 on a free or trial inbox.
 - **Where sign-ups live:** the private D1 database `vantor`, in the `records` table.
 - **Hide from Google:** set `LIVE = False` in `tools/build.py`, run `npm run pages`, push.
 - **Visits:** counted in the database by day, page and source, with no cookies or personal details. Shown in the admin under More > Numbers.
 - **Old address:** `vantor-anton.vercel.app` only forwards to the new one. `vercel.json` does that.
 
 ## Accounts, payments and lessons
-Needs the Workers Paid plan (US$5 a month): checking passwords safely takes more computing time than the free plan allows. The member area stays off until `RESEND_API_KEY` and `MAIL_FROM` are added:
+Needs the Workers Paid plan (US$5 a month): checking passwords safely takes more computing time than the free plan allows. The member area stays off until email works and `ACCOUNTS` is `on` in `wrangler.jsonc`. Also add:
 
 | Name | What it is |
 |---|---|
-| `RESEND_API_KEY`, `MAIL_FROM` | From Resend, such as `VANTOR <hello@yourdomain.com>` |
 | `STRIPE_SECRET_KEY` | Start with the test key, `sk_test_...` |
 | `STRIPE_WEBHOOK_SECRET` | From the Stripe webhook below |
 
@@ -43,10 +42,10 @@ Needs the Workers Paid plan (US$5 a month): checking passwords safely takes more
 Every lesson, video, caption and file is checked on the server each time it is opened.
 
 ## Handover
-The owner should hold the main login, with two-step login on, for each of these: GitHub (code), Cloudflare (hosting, database, videos), Resend (email), Stripe (payments) and Spaceship (domain and inbox). Invite the developer as a member, so they can be removed without breaking anything.
+The owner should hold the main login, with two-step login on, for each of these: GitHub (code), Cloudflare (hosting, database, videos), Stripe (payments) and Spaceship (domain and inbox). Invite the developer as a member, so they can be removed without breaking anything.
 
 **If something goes wrong**
 - **A bad change went live:** Cloudflare > Workers > vantor > Deployments > roll back to the last good one.
 - **Lost admin login:** ask another admin for a new password link, or see "Who can log in" above.
 - **Database problem:** rewind it with Time Travel (see Backups). Download a backup from `/admin` every week and before big changes.
-- **A key leaked:** make a new one in Stripe or Resend, replace it in Cloudflare, then delete the old one.
+- **A key leaked:** make a new one in Stripe or Spaceship, replace it in Cloudflare, then delete the old one.

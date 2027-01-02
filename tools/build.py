@@ -4,6 +4,7 @@ OUT = pathlib.Path(__file__).parent.parent / 'public'
 SITE = 'https://vantormastery.com'
 LIVE = True  # Change to False to hide every page from Google
 IG = 'https://www.instagram.com/anton_boona'
+MAIL = '<a href="mailto:contact@vantormastery.com">contact@vantormastery.com</a>'
 
 C = {
  'strength': dict(name='Strength', label='Fitness &amp; Muay Thai', price='$200 AUD', often='One-off payment', alt='Anton beside a boxing ring in fight shorts and gloves', at='50% 30%', pic='50% 16%',
@@ -64,7 +65,7 @@ def page(path, title, desc, body, cls='', og='/img/share.jpg?v=3', index=True, h
 '''
     if not home: t += f'<header class="top">{top}<a class="home" href="/"><img src="/img/wordmark.svg" width="220" height="40" alt="VANTOR home"></a></header>\n'
     t += body + f'''
-<footer><img src="/img/monogram.svg" width="52" height="52" alt=""><nav aria-label="Footer"><a href="{IG}">Instagram: @anton_boona</a><a href="/privacy">Privacy</a><a href="/unsubscribe">Unsubscribe</a></nav></footer>
+<footer><img src="/img/monogram.svg" width="52" height="52" alt=""><nav aria-label="Footer"><a href="{IG}">Instagram: @anton_boona</a><a href="mailto:contact@vantormastery.com">Email me</a><a href="/privacy">Privacy</a><a href="/unsubscribe">Unsubscribe</a></nav></footer>
 <script src="/site.js" defer></script>
 </body>
 </html>
@@ -88,7 +89,7 @@ QA = [('When do the courses open?', "I haven't set a date yet. Join the waitlist
  ('Can I buy Mastery now?', "No. You apply first and I read it myself. If it looks like a fit, we have a call. You only pay if I accept you and you decide to go ahead."),
  ('Will I make money from Wealth?', "I can't promise that. I share what I did and what I'd do differently. What you get from it depends on you and your situation."),
  ('What about refunds and how long I get access?', "I'll publish both, in full, before anything goes on sale, so you can read them before you pay. Your rights under Australian Consumer Law always apply."),
- ('How do I ask you something?', f'Message me on Instagram at <a href="{IG}">@anton_boona</a>.')]
+ ('How do I ask you something?', f'Email me at {MAIL}, or message me on Instagram at <a href="{IG}">@anton_boona</a>.')]
 faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in QA)
 
 page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn', 'Courses in fitness, Muay Thai and business, and private mentorship, from Anton Boonaragorn.', f'''<main id="main">
@@ -169,8 +170,8 @@ page('unsubscribe.html', 'Unsubscribe | VANTOR', 'Leave the VANTOR list.', index
 page('privacy.html', 'Privacy | VANTOR', 'What VANTOR collects and why.', f'''<main id="main" class="page"><h1>Privacy</h1><p>VANTOR is run by Anton Boonaragorn. This covers the waitlist and Mastery applications. I'll update it before anything goes on sale.</p>
 <h2>What I collect</h2><ul><li><strong>Waitlist:</strong> your email, your first name if you give it, the course you picked, and whether you said you're 18 or over and want tips and offers.</li><li><strong>Mastery applications:</strong> your name, contact details and answers.</li><li><strong>Where you came from:</strong> if you followed a tagged link, such as one in a post, I save which post it was with your sign-up.</li><li><strong>Visits:</strong> I count page views and clicks, and which site or post they came from, without cookies. Your name, email and answers are never part of this.</li></ul>
 <h2>Why</h2><ul><li>To tell you when your course opens.</li><li>To read your application and get back to you.</li><li>To send tips and offers, only if you ticked that box.</li></ul><p>I don't sell your details.</p>
-<h2>Where it's kept</h2><p>The website and your details are hosted by Cloudflare, a US company. Sign-ups are kept in a private database set to its Oceania region. They can't be opened from the website without a password.</p>
-<h2>Seeing, fixing or deleting it</h2><p>You can <a href="/unsubscribe">unsubscribe or ask me to delete everything</a> at any time. To see or fix what I have, or to make a complaint, message me on Instagram at <a href="{IG}">@anton_boona</a>. If you're not happy with my answer, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au">oaic.gov.au</a>.</p>
+<h2>Where it's kept</h2><p>The website and your details are hosted by Cloudflare, a US company. Sign-ups are kept in a private database set to its Oceania region. They can't be opened from the website without a password. Emails are sent through Spaceship, also a US company.</p>
+<h2>Seeing, fixing or deleting it</h2><p>You can <a href="/unsubscribe">unsubscribe or ask me to delete everything</a> at any time. To see or fix what I have, or to make a complaint, email me at {MAIL}. If you're not happy with my answer, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au">oaic.gov.au</a>.</p>
 <p>I keep your details until you ask me to delete them or I no longer need them for the reasons above.</p></main>''')
 
 page('404.html', 'Page not found | VANTOR', 'This page does not exist.', index=False, body='<main id="main" class="page" data-lost><h1>This page isn\'t here</h1><p>The link may be old or mistyped.</p><p><a class="btn" href="/">Go to the home page</a></p></main>')

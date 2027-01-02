@@ -15,6 +15,7 @@
   "d1_databases": [{ "binding": "DB", "database_name": "vantor", "database_id": "0dc26816-77fa-49d3-aefe-070333f23674", "migrations_dir": "migrations" }],
   // Lesson videos. Turn on R2 in Cloudflare, make a bucket called vantor-lessons, then remove the slashes from the next line
   // "r2_buckets": [{ "binding": "LESSONS", "bucket_name": "vantor-lessons" }],
-  "vars": { "SITE_URL": "https://vantormastery.com" },
+  // The inbox password is a secret called SMTP_PASSWORD. ACCOUNTS: "on" opens customer logins
+  "vars": { "SITE_URL": "https://vantormastery.com", "SMTP_HOST": "mail.spacemail.com", "SMTP_PORT": "465", "SMTP_USER": "contact@vantormastery.com", "MAIL_FROM": "VANTOR <contact@vantormastery.com>", "OWNER_EMAIL": "contact@vantormastery.com", "ACCOUNTS": "off" },
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

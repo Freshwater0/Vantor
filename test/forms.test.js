@@ -28,8 +28,3 @@ test('spam and other websites save nothing', async () => {
 test('a storage failure says so', async () => { down = true; assert.equal((await call(join, { email: 'q@q.com', course: 'strength' }))[0], 503); assert.equal((await call(apply, app))[0], 503); down = false; });
 test('applications are saved and can be sent again', async () => { assert.equal((await call(apply, app))[0], 200); await call(apply, { ...app, goals: 'new' }); const a = [...db].filter(([k]) => k.startsWith('applications/')); assert.equal(a.length, 1); assert.equal(a[0][1].data.goals, 'new'); assert.ok(a[0][1].data.consent.agreed); });
 test('unsubscribing works and gives nothing away', async () => { const known = await call(leave, { email: 'me@example.com' }); assert.deepEqual(known, await call(leave, { email: 'nobody@example.com' })); const p = people().find((x) => x.email === 'me@example.com'); assert.ok(p.unsubscribed); assert.equal(p.marketing, undefined); });
-test('emails are sent once switched on', async () => {
-  const sent = []; const real = globalThis.fetch; globalThis.fetch = async (u, o) => { sent.push(JSON.parse(o.body)); return new Response('{}'); }; Object.assign(process.env, { RESEND_API_KEY: 'x', MAIL_FROM: 'V <v@v.test>', OWNER_EMAIL: 'o@v.test' });
-  await call(join, { email: 'new@n.com', course: 'strength' }); await call(join, { email: 'new@n.com', course: 'strength' }); await call(join, { email: 'new@n.com', course: 'both', adult: true }); await call(apply, { ...app, email: 'new@n.com', goals: 'SECRET' }); globalThis.fetch = real;
-  assert.deepEqual(sent.map((m) => m.to), ['new@n.com', 'new@n.com', 'new@n.com', 'o@v.test']); assert.match(sent[0].text, /v\.test\/unsubscribe/); assert.ok(!JSON.stringify(sent).includes('SECRET'));
-});

@@ -21,7 +21,7 @@ export async function POST(request) {
       if (form.marketing === true && !r.marketing) r.marketing = { agreed: at, wording: MARKETING };
       delete r.unsubscribed; r.updated = at; return r;
     });
-    if (added.length) await send(to, 'You are on the VANTOR waitlist', `Thanks for joining the waitlist for ${courses.map((c) => c[0].toUpperCase() + c.slice(1)).join(' and ')}.\n\nI'll email you when it opens. There's nothing to pay and nothing else to do.\n\nAnton\n\nDon't want these emails? https://${request.headers.get('host')}/unsubscribe`);
+    if (added.length) await send(to, "You're on the VANTOR waitlist", [`Hi${name ? ` ${name}` : ''},`, `Thanks for joining the waitlist for ${courses.map((c) => c[0].toUpperCase() + c.slice(1)).join(' and ')}.`, "I'll email you when it opens. There's nothing to pay and nothing else to do.", 'Anton'], null, `https://${request.headers.get('host')}/unsubscribe`);
   } catch (e) { console.error('waitlist save failed', e?.name); return reply(503, { error: "That didn't save. Please try again in a minute." }); }
   return reply(200, { ok: true });
 }
