@@ -21,9 +21,20 @@ if (document.querySelector('[data-price],[data-buy]')) fetch('/offers').then((r)
     for (const e of document.querySelectorAll(`[data-buy=${k}]`)) { e.href = `/buy/${k}`; e.textContent = `Get ${k[0].toUpperCase()}${k.slice(1)}`; e.removeAttribute('aria-label'); }
     for (const e of document.querySelectorAll(`[data-note=${k}]`)) e.textContent = 'Pay once. Your account opens as soon as you have paid.';
   }
+  if (o.on.strength && o.on.wealth) { // nothing left to wait for
+    for (const e of document.querySelectorAll('[data-before]')) e.hidden = true;
+    for (const e of document.querySelectorAll('[data-after]')) e.hidden = false;
+  }
   for (const s of o.samples) { const note = document.querySelector(`[data-note=${s.product}]`); if (note) { const a = document.createElement('a'); a.href = `/sample/${s.id}`; a.textContent = `Watch a free lesson: ${s.title}`; note.before(a); a.className = 'sample'; } }
   const nav = document.querySelector('footer nav'); const add = (h, t) => { const a = document.createElement('a'); a.href = h; a.textContent = t; nav.append(a); };
   if (o.policies) { add('/terms', 'Terms'); add('/refunds', 'Refunds'); } if (o.accounts) add('/login', 'Log in');
+}).catch(() => {});
+
+// Old waitlist links go to the course once it's on sale
+if (document.querySelector('form[data-send="/api/waitlist"]')) fetch('/offers').then((r) => (r.ok ? r.json() : null)).then((o) => {
+  const k = new URLSearchParams(location.search).get('course');
+  if (['strength', 'wealth'].includes(k) && o?.on?.[k]) location.replace(`/${k}`);
+  else if (o?.on?.strength && o.on.wealth) location.replace('/#courses');
 }).catch(() => {});
 
 // Course pages on phones: keep the button in reach once the first one has scrolled away

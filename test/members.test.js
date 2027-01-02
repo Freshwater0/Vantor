@@ -38,13 +38,15 @@ test('nothing can be sold until everything is ready', async () => {
   const o = await anyone.go('/admin/sale', { product: 'strength', on: '1' }); assert.match(o.to, /admin\/login/);
   assert.match((await admin.go('/admin/settings')).text, /Finish the terms/); assert.equal((await admin.go('/admin/sale', { product: 'strength', on: '1' })).status, 400); assert.equal((await anyone.go('/buy/strength')).to, '/waitlist?course=strength'); assert.equal((await anyone.go('/buy/strength', {})).to, '/waitlist?course=strength');
   await admin.go('/admin/settings', { ...settings, terms: `${TERMS} [ABN]` }); assert.equal((await admin.go('/admin/sale', { product: 'strength', on: '1' })).status, 400); assert.doesNotMatch((await anyone.go('/terms')).text, /\[ABN\]/);
-  await admin.go('/admin/settings', settings); for (const product of ['strength', 'wealth', 'mastery']) assert.equal((await admin.go('/admin/sale', { product, on: '1' })).to, '/admin/settings');
+  await admin.go('/admin/settings', settings); assert.match((await admin.go('/admin/settings')).text, /Add the Strength lessons/); assert.equal((await admin.go('/admin/sale', { product: 'strength', on: '1' })).status, 400); // finished policies but an empty course
+  await sql("INSERT INTO lessons (id, product, title, published) VALUES ('tmp-s', 'strength', 'x', 1), ('tmp-w', 'wealth', 'x', 0)"); assert.equal((await admin.go('/admin/sale', { product: 'wealth', on: '1' })).status, 400); assert.equal((await admin.go('/admin/sale', { product: 'mastery', on: '1' })).status, 400); await sql("UPDATE lessons SET published = 1 WHERE id = 'tmp-w'");
+  for (const product of ['strength', 'wealth', 'mastery']) assert.equal((await admin.go('/admin/sale', { product, on: '1' })).to, '/admin/settings');
   assert.match((await anyone.go('/terms')).text, /finished terms/); const j = JSON.parse((await anyone.go('/offers')).text); assert.deepEqual(j.on, { strength: true, wealth: true, mastery: true });
 });
 test('admin adds lessons', async () => {
   for (const k of ['s1', 's2', 'free', 'w1', 'm1']) { await bucket.put(`lessons/${k}.mp4`, `video ${k}`); await bucket.put(`lessons/${k}.vtt`, 'WEBVTT\n\nHello'); await bucket.put(`lessons/${k}.pdf`, 'pdf'); }
   for (const [k, product, sample] of [['s1', 'strength', ''], ['s2', 'strength', ''], ['free', 'strength', '1'], ['w1', 'wealth', ''], ['m1', 'mastery', '']]) assert.equal((await admin.go('/admin/lessons', { product, module: 'Basics', title: `Lesson ${k}`, position: '1', video: `lessons/${k}.mp4`, captions: `lessons/${k}.vtt`, file: `lessons/${k}.pdf`, notes: 'n', ...(sample && { sample }), published: '1' })).to, '/admin/lessons');
-  await admin.go('/admin/lessons', { product: 'strength', title: 'Lesson hidden', position: '9' }); for (const r of await sql('SELECT id, title FROM lessons')) L[r.title.slice(7)] = r.id;
+  await admin.go('/admin/lessons', { product: 'strength', title: 'Lesson hidden', position: '9' }); await sql("DELETE FROM lessons WHERE id LIKE 'tmp-%'"); for (const r of await sql('SELECT id, title FROM lessons')) L[r.title.slice(7)] = r.id;
   assert.equal((await admin.go('/admin/lessons', { product: 'strength', title: 'x', video: 'people/secret.json' })).status, 400); assert.equal(Object.keys(L).length, 6);
 });
 test('guest buys Strength and gets in straight away', async () => {

@@ -91,14 +91,18 @@ QA = [('When do the courses open?', "I haven't set a date yet. Join the waitlist
  ('Will I make money from Wealth?', "I can't promise that. I share what I did and what I'd do differently. What you get from it depends on you and your situation."),
  ('What about refunds and how long I get access?', "I'll publish both, in full, before anything goes on sale, so you can read them before you pay. Your rights under Australian Consumer Law always apply."),
  ('How do I ask you something?', f'Email me at {MAIL}, or message me on Instagram at <a href="{IG}">@anton_boona</a>.')]
-faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in QA)
+# data-before shows until Strength and Wealth are both on sale, then data-after takes its place (public/site.js swaps them)
+LATER = {QA[0][0]: ('How do I get a course?', 'Pick Strength or Wealth and pay once by card, Apple Pay or Google Pay. Your account opens as soon as you have paid.'),
+ QA[5][0]: (QA[5][0], 'Read the <a href="/terms">terms</a> and <a href="/refunds">refund policy</a> before you pay. Your rights under Australian Consumer Law always apply.')}
+ask = lambda q, a, flag='': f'<details{flag}><summary>{q}</summary><p>{a}</p></details>'
+faq = ''.join(ask(q, a, ' data-before') + ask(*LATER[q], ' data-after hidden') if q in LATER else ask(q, a) for q, a in QA)
 
 page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn', 'Courses in fitness, Muay Thai and business, and private mentorship, from Anton Boonaragorn.', f'''<main id="main">
 <div class="hero" id="top"><header class="top"><a class="home" href="/"><img src="/img/wordmark.svg" width="220" height="40" alt="VANTOR home"></a></header>
 <div class="say"><h1><span>Build your physique.</span> <span>Build your income.</span> <span>Master yourself.</span></h1><p>Courses and private mentorship with Anton Boonaragorn</p></div>
 <div class="cards">
 {cards}</div>
-<div class="act"><button type="button" class="plain" id="clips" hidden>Pause clips</button><a class="btn" href="/waitlist">Join the waitlist</a></div></div>
+<div class="act"><button type="button" class="plain" id="clips" hidden>Pause clips</button><a class="btn" data-before href="/waitlist">Join the waitlist</a><a class="btn" data-after hidden href="#courses">Choose your course</a></div></div>
 <section id="video" aria-label="Welcome video"><video data-wide="/video/intro.mp4" data-tall="/video/intro-tall.mp4" muted playsinline loop preload="none" aria-label="Anton training, driving and dressing for work, set to music. There is no speech."></video>
 <div id="cover"><picture><source media="(max-aspect-ratio:4/5)" srcset="/img/intro-cover-tall.webp"><img src="/img/intro-cover.webp" alt="" loading="lazy"></picture><h2>Welcome to <img src="/img/wordmark.svg" width="640" height="116" alt="VANTOR"></h2></div>
 <div class="controls"><button type="button" class="btn" id="play">Play video</button><button type="button" class="btn" id="sound" hidden>Turn sound on</button></div></section>
@@ -106,7 +110,8 @@ page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn'
 {offers}</div></div></section>
 <section style="padding-top:0"><div class="inner about"><img src="/img/anton.webp?v=3" alt="Anton standing beside a silver car in an underground car park" loading="lazy" width="1100" height="1292"><div><h2>I'm Anton</h2><p>VANTOR is where I share the routines, the steps and the people behind my health, my Muay Thai and my wealth.</p><p>I only teach what I've done myself, and I only recommend places I've been to.</p></div></div></section>
 <section style="padding-top:0"><div class="inner"><h2>Questions</h2><div class="faq">{faq}</div></div></section>
-<section class="band"><h2>Hear first when it opens</h2><p>Pick your course and leave your email. It's free, and you can leave the list any time.</p><a class="btn" href="/waitlist">Join the waitlist</a></section>
+<section class="band" data-before><h2>Hear first when it opens</h2><p>Pick your course and leave your email. It's free, and you can leave the list any time.</p><a class="btn" href="/waitlist">Join the waitlist</a></section>
+<section class="band" data-after hidden><h2>Ready to start?</h2><p>Pick your course, pay once and start today.</p><a class="btn" href="#courses">Choose your course</a></section>
 </main>''', home=True)
 
 PHOTOS = '<div class="shots">' + ''.join(f'<img src="/img/train-{n}.webp" width="640" height="800" loading="lazy" alt="{a}">' for n, a in (('boxing', 'Anton throwing punches in white boxing gloves'), ('ring', 'Anton drinking water beside a boxing ring'), ('stretch', 'Anton stretching before training'))) + '</div>'
