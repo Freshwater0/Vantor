@@ -14,14 +14,14 @@ C = {
    has=['My full gym routines', 'How I train Muay Thai, and how to start', 'The coaches and fight gyms I rate'],
    more="This is everything I know about getting strong, staying healthy and learning to fight. I've been to every place I recommend. If I don't rate it, it isn't in here.",
    topics=[('My full gym routines','Every session I do, with the exercises, sets and reps, and how I build them up over time.'),('How I got in shape','What I did from the start, what worked, and the daily health habits that keep me here.'),('My Muay Thai training',"How I learnt, how I train now, and how to begin if you've never thrown a kick."),('The best coaches and fight gyms',"The ones I've trained with in person, what each is best at, and who I'd send there."),('Hidden places worth the trip',"Small, niche spots around the world that I've been to myself and approve of."),('My tips and tricks','The small details in technique, training and recovery that made the biggest difference for me.')],
-   end='Train the way I train', small='This is general fitness information. If you have an injury or health condition, check with your doctor before you start.', cta='Join the waitlist', href='/waitlist?course=strength', note="Not on sale yet. Join the waitlist and I'll email you when it opens."),
+   end='Train the way I train', small='This is general fitness information. If you have an injury or health condition, check with your doctor before you start.', cta='Join now', href='/waitlist?course=strength', note="Not on sale yet. Leave your email and I'll tell you the day it opens."),
  'wealth': dict(name='Wealth', label='Business education (18+)', price='$250 AUD', often='One-off payment, lifetime access', alt='Anton in a pale dress shirt beside a desk', at='66% 20%', pic='50% 14%',
    title='Wealth: business course for adults', desc='What I did to build my income, step by step, and what I still do today. For adults 18 and over.',
    lead="What I did to build my income, what I still do today, and the order I'd do it in if I had to start again.",
    has=['Each stage I went through, in order', 'How I save, spend and decide', 'A plan you fit to your own skills and time'],
    more="I made my money young, and I'm still building on it. I wrote this for someone starting where I started, who wants to earn more and have a real say in how they live.",
    topics=[('Where I started',"What I had, what I didn't have, and the first move I made."),('What I did, step by step','Each stage in order, with the reasons behind it, so you can follow the path and not just the result.'),('What I still do today','How I earn now, how I spend my week, and what I keep putting time and money into.'),('My money habits',"How I save, spend and decide what's worth it."),("What I'd do differently",'The mistakes I made, so you can avoid them.'),('Your own plan','How to take my steps and fit them to your skills and your time.')],
-   end='Start with the first step', small="This is general information about my own experience, not financial advice. Your results will depend on you and your situation, and I can't guarantee any income.", cta='Join the waitlist', href='/waitlist?course=wealth', note="Not on sale yet. Join the waitlist and I'll email you when it opens."),
+   end='Start with the first step', small="This is general information about my own experience, not financial advice. Your results will depend on you and your situation, and I can't guarantee any income.", cta='Join now', href='/waitlist?course=wealth', note="Not on sale yet. Leave your email and I'll tell you the day it opens."),
  'mastery': dict(name='Mastery', label='Private mentorship', price='$1,000 AUD', often='Every month until you cancel', alt='Anton standing beside a silver car in an underground car park', at='35% 40%', pic='50% 12%',
    title='Mastery: 1:1 mentorship with Anton', desc='Private coaching with me in your training and your business. For adults 18 and over.',
    lead='I coach you one on one, in your training and in building your business.',
@@ -82,7 +82,7 @@ cards = ''.join(f'''<a class="card" href="/{k}" data-course="{k}">{pic(k, c['alt
 ''' for k, c in C.items())
 offers = ''.join(f'''<div class="offer"><h3>{c['name']}</h3><p class="dim">{c['label']}</p><p class="price" data-price="{k}">{c['price']}</p><p class="small dim">{c['often']}</p>
 <ul class="ticks">{''.join(f'<li>{x}</li>' for x in c['has'])}</ul>
-<a class="btn" data-buy="{k}" href="{c['href']}" data-course="{k}" aria-label="{c['cta']}{'' if k == 'mastery' else ' for ' + c['name']}">{c['cta']}</a><a class="more" href="/{k}" >See what's in {c['name']}</a></div>
+<a class="btn" data-buy="{k}" href="{c['href']}" data-course="{k}" aria-label="{c['cta']}{'' if k == 'mastery' else ': ' + c['name']}">{c['cta']}</a><a class="more" href="/{k}" >See what's in {c['name']}</a></div>
 ''' for k, c in C.items())
 QA = [('When do the courses open?', "I haven't set a date yet. Join the waitlist and I'll email you when the course you picked opens. Joining is free, and it doesn't commit you to buying anything."),
  ('Do I need any experience?', "No. Strength covers how to begin if you've never thrown a kick, and Wealth is written for someone at the start."),
@@ -103,7 +103,7 @@ page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn'
 <div class="say"><h1><span>Build your physique.</span> <span>Build your income.</span> <span>Master yourself.</span></h1><p>Courses and private mentorship with Anton Boonaragorn</p></div>
 <div class="cards">
 {cards}</div>
-<div class="act"><button type="button" class="plain" id="clips" hidden>Pause clips</button><a class="btn" data-before="courses" href="/waitlist">Join the waitlist</a><a class="btn" data-after="courses" hidden href="#courses">Choose your course</a></div></div>
+<div class="act"><button type="button" class="plain" id="clips" hidden>Pause clips</button><a class="btn" href="#courses">Join now</a></div></div>
 <section id="video" aria-label="Welcome video"><video data-wide="/video/intro.mp4" data-tall="/video/intro-tall.mp4" muted playsinline loop preload="none" aria-label="Anton training, driving and dressing for work, set to music. There is no speech."></video>
 <div id="cover"><picture><source media="(max-aspect-ratio:4/5)" srcset="/img/intro-cover-tall.webp"><img src="/img/intro-cover.webp" alt="" loading="lazy"></picture><h2>Welcome to <img src="/img/wordmark.svg" width="640" height="116" alt="VANTOR"></h2></div>
 <div class="controls"><button type="button" class="btn" id="play">Play video</button><button type="button" class="btn" id="sound" hidden>Turn sound on</button></div></section>
@@ -111,8 +111,8 @@ page('index.html', 'VANTOR: Strength, Wealth and Mastery with Anton Boonaragorn'
 {offers}</div></div></section>
 <section style="padding-top:0"><div class="inner about"><img src="/img/anton.webp?v=3" alt="Anton standing beside a silver car in an underground car park" loading="lazy" width="1100" height="1292"><div><h2>I'm Anton</h2><p>VANTOR is where I share the routines, the steps and the people behind my health, my Muay Thai and my wealth.</p><p>I only teach what I've done myself, and I only recommend places I've been to.</p></div></div></section>
 <section style="padding-top:0"><div class="inner"><h2>Questions</h2><div class="faq">{faq}</div></div></section>
-<section class="band" data-before="courses"><h2>Hear first when it opens</h2><p>Pick your course and leave your email. It's free, and you can leave the list any time.</p><a class="btn" href="/waitlist">Join the waitlist</a></section>
-<section class="band" data-after="courses" hidden><h2>Ready to start?</h2><p>Pick your course, pay once and start today.</p><a class="btn" href="#courses">Choose your course</a></section>
+<section class="band" data-before="courses"><h2>Hear first when it opens</h2><p>Pick your course and leave your email. It's free, and you can leave the list any time.</p><a class="btn" href="/waitlist">Join now</a></section>
+<section class="band" data-after="courses" hidden><h2>Ready to start?</h2><p>Pick your course, pay once and start today.</p><a class="btn" href="#courses">Join now</a></section>
 </main>''', home=True)
 
 PHOTOS = '<div class="shots">' + ''.join(f'<img src="/img/train-{n}.webp" width="640" height="800" loading="lazy" alt="{a}">' for n, a in (('boxing', 'Anton throwing punches in white boxing gloves'), ('ring', 'Anton drinking water beside a boxing ring'), ('stretch', 'Anton stretching before training'))) + '</div>'

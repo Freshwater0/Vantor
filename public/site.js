@@ -18,7 +18,7 @@ if (document.querySelector('[data-price],[data-buy]')) fetch('/offers').then((r)
   if (!o?.prices) return;
   for (const e of document.querySelectorAll('[data-price]')) e.textContent = o.prices[e.dataset.price];
   for (const k of ['strength', 'wealth', 'mastery']) if (o.on[k]) {
-    for (const e of document.querySelectorAll(`[data-buy=${k}]`)) { e.href = k === 'mastery' ? '/apply' : `/buy/${k}`; e.textContent = `${k === 'mastery' ? 'Join' : 'Get'} ${k[0].toUpperCase()}${k.slice(1)}`; e.removeAttribute('aria-label'); }
+    for (const e of document.querySelectorAll(`[data-buy=${k}]`)) { e.href = k === 'mastery' ? '/apply' : `/buy/${k}`; e.textContent = 'Join now'; e.setAttribute('aria-label', `Join now: ${k[0].toUpperCase()}${k.slice(1)}`); }
     for (const e of document.querySelectorAll(`[data-note=${k}]`)) e.textContent = k === 'mastery' ? 'Fill in a short form, then pay for your first month. Cancel any time from your account.' : 'Pay once and keep it for life. Your account opens as soon as you have paid.';
   }
   // Wording that changes at launch. "courses" means Strength and Wealth are both on sale
